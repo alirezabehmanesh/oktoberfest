@@ -73,7 +73,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical;font-size:15px}
 </head>
 <body>
 <header>
-  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 9</span></div></div>
+  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 10</span></div></div>
   <button class="btn" id="manageBtn">Gestisci liste</button>
 </header>
 
@@ -123,12 +123,12 @@ textarea.input{width:100%;min-height:110px;resize:vertical;font-size:15px}
 <section class="summary">
   <h2>Lista da inviare</h2>
   <div id="orders"></div>
-  <button class="btn primary" id="saveHistory" style="width:100%;padding:14px">Salva lista di oggi nello storico</button>
+  <button class="btn primary" id="saveHistory" style="width:100%;padding:14px">💾 Salva lista (Save list)</button>
 </section>
 
 <section class="summary">
   <h2>Storico</h2>
-  <div id="history"></div>
+  <div id="history"></div><button class="btn" id="clearHistory" style="width:100%;color:var(--red)">Elimina tutto lo storico</button>
 </section>
 
 <div class="footerbar"><div class="inner">
@@ -239,7 +239,7 @@ function render(){
     <h3>${esc(new Date(h.date).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</h3>
     <pre>${esc(h.groups.map(g=>g.name+"\n"+g.lines.join("\n")).join("\n\n"))}</pre>
     <div class="row"><button class="btn" data-hcopy="${h.id}">Copia</button><button class="btn" data-hrestore="${h.id}">Ricarica</button><button class="btn" data-hdel="${h.id}" style="color:var(--red)">Elimina</button></div>
-  </div>`).join(""):`<div class="empty">Nessuna lista salvata. Premi "Salva lista di oggi nello storico".</div>`;
+  </div>`).join(""):`<div class="empty">Nessuna lista salvata. Premi "💾 Salva lista (Save list)".</div>`;
   renderManage();
   save();
 }
@@ -321,6 +321,7 @@ function currentGroups(){
   if((qty.__extra__||[]).length)groups.push({name:"EXTRA",lines:qty.__extra__.map(x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`),items:qty.__extra__});
   return groups;
 }
+$("#clearHistory").onclick=()=>{if(!history.length){toast("Storico vuoto");return;}if(!confirm("Eliminare tutte le liste salvate?"))return;history=[];render();toast("Storico eliminato");};
 $("#saveHistory").onclick=()=>{const groups=currentGroups();
   if(!groups.length){toast("La lista è vuota");return;}
   history.unshift({id:Date.now(),date:new Date().toISOString(),groups});
@@ -346,8 +347,11 @@ function parseImport(text){
     }
     let name,q,u="";
     const colon=clean.match(/^(.+?)\s*[:：]\s*(\d+(?:[.,]\d+)?)\s*([A-Za-zÀ-ù%]*)$/);
+    const lead=clean.match(/^(\d+(?:[.,]\d+)?)\s*[xX×]\s*(.+)$/);
+    const trailx=clean.match(/^(.+?)\s*[xX×]\s*(\d+(?:[.,]\d+)?)\s*([A-Za-zÀ-ù%]*)$/);
     const tail=clean.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*([A-Za-zÀ-ù%]*)$/);
-    const m=colon||tail;
+    let m=colon||trailx||tail;
+    if(!m&&lead)m=[lead[0],lead[2],lead[1],""];
     if(m){name=std(m[1]);q=Number(m[2].replace(",","."));u=(m[3]||"").trim();}
     else{name=std(clean);q=1;}
     if(!cur){cur={name:"EXTRA",items:[]};groups.push(cur);}
@@ -374,7 +378,7 @@ $("#analyzeImport").onclick=()=>{
         qty[key(c.name,it.name)]=x.qty;
       });
     });
-    pendingImport=null;$("#importPreview").innerHTML="";$("#importText").value="";render();toast("Lista importata");
+    openCompany=pendingImport[0]?.name||openCompany;pendingImport=null;$("#importPreview").innerHTML="";$("#importText").value="";render();toast("Lista importata");window.scrollTo({top:0,behavior:"smooth"});
   };
   $("#cancelImport").onclick=()=>{pendingImport=null;$("#importPreview").innerHTML="";};
 };

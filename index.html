@@ -35,7 +35,7 @@ button,input,select{font:inherit}
 .item:last-child{border-bottom:0}
 .item.sel{background:#fff7e8}
 .iname{font-size:15px;font-weight:600;line-height:1.25}
-.unit{color:var(--muted);font-size:12px;margin-top:2px}
+.unit{color:var(--muted);font-size:12px;margin-top:2px}.unitsel{margin-top:4px;border:1px solid var(--line);background:white;border-radius:8px;padding:4px 6px;font-size:13px;font-weight:600}
 .qty{display:flex;align-items:center;gap:6px}
 .qbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:white;font-size:20px;line-height:1;cursor:pointer}
 .qin{width:52px;height:38px;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:16px;font-weight:700;background:white}
@@ -73,7 +73,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical;font-size:15px}
 </head>
 <body>
 <header>
-  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 7</span></div></div>
+  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 8</span></div></div>
   <button class="btn" id="manageBtn">Gestisci liste</button>
 </header>
 
@@ -179,7 +179,7 @@ function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show")
 
 function selectedFor(company){
   const out=[];
-  company.items.forEach(it=>{const q=Number(qty[key(company.name,it.name)]||0); if(q>0) out.push({name:it.name,qty:q,unit:it.unit||""});});
+  company.items.forEach(it=>{const q=Number(qty[key(company.name,it.name)]||0); if(q>0){let u=it.unit||"";if(u.includes("/"))u=(qty.__unit__||{})[key(company.name,it.name)]||u.split("/")[0].trim();out.push({name:it.name,qty:q,unit:u});}});
   (qty["__manual__"+company.name]||[]).forEach(m=>out.push(m));
   return out;
 }
@@ -203,7 +203,7 @@ function render(){
       </button>
       <div class="items">
         ${items.map(it=>{const v=Number(qty[key(c.name,it.name)]||0);return `<div class="item ${v>0?"sel":""}">
-          <div><div class="iname">${esc(it.name)}</div>${it.unit?`<div class="unit">${esc(it.unit)}</div>`:""}</div>
+          <div><div class="iname">${esc(it.name)}</div>${it.unit?(it.unit.includes("/")?`<select class="unitsel" data-unitsel="${esc(c.name)}" data-item="${esc(it.name)}">${it.unit.split("/").map(u=>u.trim()).map(u=>`<option ${u===((qty.__unit__||{})[key(c.name,it.name)]||it.unit.split("/")[0].trim())?"selected":""}>${esc(u)}</option>`).join("")}</select>`:`<div class="unit">${esc(it.unit)}</div>`):""}</div>
           <div class="qty">
             <button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}">−</button>
             <input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}">
@@ -289,6 +289,7 @@ document.addEventListener("click",e=>{
 function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Lista copiata");}
 
 document.addEventListener("change",e=>{
+  if(e.target.matches("[data-unitsel]")){(qty.__unit__ ||= {})[key(e.target.dataset.unitsel,e.target.dataset.item)]=e.target.value;render();return;}
   if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=Number(e.target.value);if(v>0)qty[k]=v;else delete qty[k];render();}
   if(e.target.id==="manageCompany"){manageSel=e.target.value;renderManage();}
   if(e.target.matches("[data-mname],[data-munit]")){

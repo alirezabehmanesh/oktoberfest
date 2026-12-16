@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#171512">
+<meta name="theme-color" content="#2a1c10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Oktoberfest">
@@ -12,129 +12,148 @@
 <title>Oktoberfest — Ordini</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#211d16;--muted:#776f60;--line:#e3dccc;--accent:#b45309;--accent2:#92400e;--green:#257a4a;--red:#b3261e;--radius:16px}
+:root{--bg:#faf3e7;--card:#fffdf7;--ink:#2a1c10;--muted:#857463;--line:#e8dbc6;--accent:#c2410c;--accent-soft:#fdeeda;--green:#1e7a46;--red:#b3261e;--radius:16px}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 96px);max-width:760px;margin:auto}
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 2px 14px}
-h1{font-size:28px;line-height:1;margin:0;letter-spacing:-.02em}
-.sub{color:var(--muted);font-size:13px;margin-top:6px}
-button,input,select{font:inherit}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 13px;font-weight:600;cursor:pointer}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+body{padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 92px);max-width:720px;margin:auto}
+header{margin:2px 2px 16px}
+h1{font-size:27px;line-height:1;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin-top:5px}
+button,input,select,textarea{font:inherit}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;font-weight:600;cursor:pointer;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn:active{transform:scale(.98)}
-.search{width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;font-size:16px;outline:none;margin-bottom:12px}
-.company{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
-.chead{width:100%;display:flex;align-items:center;gap:10px;padding:16px;border:0;background:transparent;text-align:left;cursor:pointer}
-.cname{font-size:19px;font-weight:750;letter-spacing:.01em;flex:1}
-.badge{background:#f3e2cf;color:var(--accent2);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap}
-.chev{color:var(--muted);transition:.2s;font-size:20px}
-.open .chev{transform:rotate(90deg)}
-.items{display:none;border-top:1px solid var(--line)}
-.open .items{display:block}
-.item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:11px 14px;border-bottom:1px solid #eee6d8}
+.input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:16px;min-height:44px}
+.row{display:flex;gap:8px;align-items:center}
+.tabpage{display:none}.tabpage.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:14px}
+.item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid #f0e4cf}
 .item:last-child{border-bottom:0}
-.item.sel{background:#fff7e8}
-.iname{font-size:15px;font-weight:600;line-height:1.25}
-.unit{color:var(--muted);font-size:12px;margin-top:2px}.unitsel{margin-top:4px;border:1px solid var(--line);background:white;border-radius:8px;padding:4px 6px;font-size:13px;font-weight:600}
-.qty{display:flex;align-items:center;gap:6px}
-.qbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:white;font-size:20px;line-height:1;cursor:pointer}
-.qin{width:52px;height:38px;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:16px;font-weight:700;background:white}
-.manual{padding:14px;border-top:1px dashed var(--line);background:#fbf7ee}
-.manual h3,.manage h3{margin:0 0 10px;font-size:15px}
-.row{display:flex;gap:8px}.row>*{min-width:0}
-.input{flex:1;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;font-size:15px}
-.small{width:74px;flex:none}.unitin{width:76px;flex:none}
-.summary{margin-top:18px}
-.summary h2{font-size:20px;margin:0 2px 10px}
-.order{background:#211d16;color:#fff8ec;border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.item.sel{background:var(--accent-soft)}
+.iname{font-size:16px;font-weight:600;line-height:1.25}
+.unit{color:var(--muted);font-size:13px;margin-top:2px}
+.unitsel{margin-top:5px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 7px;font-size:14px;font-weight:600;min-height:34px}
+.qty{display:flex;align-items:center;gap:7px}
+.qbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:21px;line-height:1;cursor:pointer}
+.qin{width:54px;height:42px;text-align:center;border:1px solid var(--line);border-radius:11px;font-size:17px;font-weight:700;background:#fff}
+.manual{padding:16px;border-top:1px dashed var(--line);background:#fdf8ec}
+.manual h3,.panel h3{margin:0 0 10px;font-size:15px}
+.small{width:74px;flex:none}.unitin{width:80px;flex:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.panel .note{color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 10px}
+textarea.input{width:100%;min-height:110px;resize:vertical}
+.preview{background:#2a1c10;color:#fdf3e0;border-radius:12px;padding:14px;margin-top:12px;white-space:pre-wrap;font-size:15px;line-height:1.55}
+.order{background:#2a1c10;color:#fdf3e0;border-radius:var(--radius);padding:16px;margin-bottom:14px}
 .order h3{margin:0 0 10px;font-size:18px}
 .order pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.55;margin:0 0 14px}
-.copy{width:100%;background:#25d366;border:0;color:#07351a;border-radius:12px;padding:13px;font-weight:800;font-size:16px;cursor:pointer}
-.empty{color:var(--muted);text-align:center;padding:22px 10px}
-.manage{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
-.manage.show{display:block}
-.manage .note{color:var(--muted);font-size:13px;line-height:1.45}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) 64px 40px;gap:7px;margin:8px 0;align-items:center}.mrow .input{min-width:0;width:100%}
+.copy{width:100%;background:#25d366;border:0;color:#07351a;border-radius:12px;padding:14px;font-weight:800;font-size:16px;cursor:pointer;min-height:48px}
+.empty{color:var(--muted);text-align:center;padding:28px 12px;line-height:1.5}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 92px 40px;gap:7px;margin:8px 0;align-items:center}
+.mrow .input{min-width:0;width:100%}
 .del{border:0;background:#fdeceb;color:var(--red);border-radius:50%;width:38px;height:38px;padding:0;font-weight:800;font-size:17px;line-height:1;cursor:pointer;justify-self:center}
-select.input{appearance:none}
-.footerbar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);background:rgba(244,241,234,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.footerbar .inner{max-width:732px;margin:auto;display:flex;gap:8px}
-.footerbar .btn{flex:1;padding:13px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:18px 0}
-.panel h2{font-size:20px;margin:0 0 8px}.panel .note{color:var(--muted);font-size:13px;line-height:1.45}
-textarea.input{width:100%;min-height:110px;resize:vertical;font-size:15px}
-.preview{background:#211d16;color:#fff8ec;border-radius:12px;padding:14px;margin-top:12px;white-space:pre-wrap;font-size:15px;line-height:1.55}
-.hist{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
-.hist h3{margin:0 0 8px;font-size:16px}.hist pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.5;margin:0 0 12px}
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#211d16;color:white;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;font-weight:700;z-index:5;white-space:nowrap}
+.hist{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+.histhead{width:100%;display:flex;align-items:center;gap:10px;padding:16px;border:0;background:transparent;text-align:left;cursor:pointer;font-size:16px;font-weight:700;min-height:52px}
+.histhead .chev{margin-left:auto;color:var(--muted);transition:.2s;font-size:20px}
+.hist.open .chev{transform:rotate(90deg)}
+.histbody{display:none;border-top:1px solid var(--line);padding:16px}
+.hist.open .histbody{display:block}
+.histbody pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.55;margin:0 0 14px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,247,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);z-index:10}
+.bottomnav .inner{max-width:688px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.navbtn{border:0;background:transparent;color:var(--muted);border-radius:12px;padding:7px 2px 5px;font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px}
+.navbtn svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.navbtn.active{color:var(--accent);background:var(--accent-soft)}
+.badge{background:var(--accent);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#2a1c10;color:#fff;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;font-weight:700;z-index:20;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:430px){.qin{width:46px}.qbtn{width:34px;height:34px}.iname{font-size:14px}}
+@media(max-width:430px){.qin{width:48px}.iname{font-size:15px}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 13</span></div></div>
-  <button class="btn" id="manageBtn">Gestisci liste</button>
+  <h1>Oktoberfest</h1>
+  <div class="sub">Ordini fornitori · Versione 14</div>
 </header>
 
-<section class="manage" id="manage">
-  <h3>Gestisci aziende e prodotti</h3>
-  <p class="note">Qui puoi aggiungere o eliminare aziende e prodotti e cambiare l'unità di misura di ogni prodotto. Le modifiche restano salvate su questo telefono.</p>
-  <div class="row" style="margin:12px 0">
-    <input class="input" id="newCompany" placeholder="Nuova azienda">
-    <button class="btn primary" id="addCompany">Aggiungi</button>
+<!-- TAB 1: ORDINE -->
+<section class="tabpage active" id="tab-ordine">
+  <div class="row" style="margin-bottom:14px">
+    <select class="input" id="companySel" aria-label="Azienda"></select>
+    <button class="btn" id="resetCompany" title="Azzera quantità di questa azienda">Azzera</button>
   </div>
-  <select class="input" id="manageCompany" style="width:100%"></select>
-  <div id="manageItems"></div>
-  <div class="row" style="margin-top:12px">
-    <input class="input" id="newItem" placeholder="Nuovo prodotto">
-    <input class="input unitin" id="newUnit" placeholder="unità">
-    <button class="btn primary" id="addItem">Aggiungi</button>
+  <div class="card" id="productList"></div>
+
+  <div class="panel">
+    <div class="row">
+      <h3 style="margin:0;flex:1">Incolla messaggio WhatsApp</h3>
+      <button class="btn primary" id="togglePaste" aria-label="Apri incolla">+</button>
+    </div>
+    <div id="pasteBox" style="display:none;margin-top:12px">
+      <p class="note">Incolla la lista copiata da WhatsApp. Prima vedrai l'anteprima; le quantità vanno nei selettori, niente viene salvato finché non premi tu Salva lista.</p>
+      <textarea class="input" id="importText" placeholder="MARR&#10;- Pollo: 2 kg&#10;- Uova: 3"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="analyzeImport">Mostra anteprima</button></div>
+      <div id="importPreview"></div>
+    </div>
   </div>
-  <div class="row" style="margin-top:14px">
-    <button class="btn" id="renameCompany">Rinomina azienda</button>
-    <button class="btn" id="deleteCompany" style="color:var(--red)">Elimina azienda</button>
+
+  <div class="panel">
+    <h3>Extra fuori dalle aziende</h3>
+    <div class="row">
+      <input class="input" id="extraName" placeholder="Prodotto">
+      <input class="input small" id="extraQty" type="number" min="0" step="any" placeholder="Qtà">
+      <input class="input unitin" id="extraUnit" placeholder="unità">
+      <button class="btn primary" id="addExtra">+</button>
+    </div>
+    <div id="extraList"></div>
   </div>
 </section>
 
-<input class="search" id="search" type="search" placeholder="Cerca prodotto o azienda">
-<main id="companies"></main>
-
-<section class="panel" id="extraPanel">
-  <h2>Extra fuori dalle aziende</h2>
-  <p class="note">Prodotti che non appartengono a nessuna azienda.</p>
-  <div class="row">
-    <input class="input" id="extraName" placeholder="Prodotto">
-    <input class="input small" id="extraQty" type="number" min="0" step="any" placeholder="Qtà">
-    <input class="input unitin" id="extraUnit" placeholder="unità">
-    <button class="btn primary" id="addExtra">+</button>
+<!-- TAB 2: LISTE -->
+<section class="tabpage" id="tab-liste">
+  <div class="row" style="margin-bottom:14px">
+    <select class="input" id="manageCompany" aria-label="Azienda"></select>
   </div>
-  <div id="extraList"></div>
+  <div class="panel">
+    <h3>Prodotti</h3>
+    <p class="note">Cambia nome e unità, elimina con ✕. Unità doppia: scrivi kg/cassetta.</p>
+    <div id="manageItems"></div>
+    <div class="row" style="margin-top:12px">
+      <input class="input" id="newItem" placeholder="Nuovo prodotto">
+      <input class="input unitin" id="newUnit" placeholder="unità">
+      <button class="btn primary" id="addItem">Aggiungi</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Aziende</h3>
+    <div class="row" style="margin-bottom:10px">
+      <input class="input" id="newCompany" placeholder="Nuova azienda">
+      <button class="btn primary" id="addCompany">Aggiungi</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="renameCompany" style="flex:1">Rinomina azienda</button>
+      <button class="btn" id="deleteCompany" style="flex:1;color:var(--red)">Elimina azienda</button>
+    </div>
+  </div>
 </section>
 
-<section class="panel" id="importPanel">
-  <h2>Importa lista da WhatsApp</h2>
-  <p class="note">Incolla qui la lista copiata da WhatsApp. Prima vedrai l'anteprima, poi confermi tu.</p>
-  <textarea class="input" id="importText" placeholder="MARR&#10;- POLLO: 2 kg&#10;- UOVA: 3"></textarea>
-  <div class="row" style="margin-top:10px"><button class="btn primary" id="analyzeImport">Mostra anteprima</button></div>
-  <div id="importPreview"></div>
-</section>
-
-<section class="summary">
-  <h2>Lista da inviare</h2>
+<!-- TAB 3: OGGI -->
+<section class="tabpage" id="tab-oggi">
   <div id="orders"></div>
-  <button class="btn primary" id="saveHistory" style="width:100%;padding:14px">💾 Salva lista (Save list)</button>
+  <button class="btn primary" id="saveHistory" style="width:100%;padding:15px;font-size:16px">Salva lista</button>
+  <p class="note" style="color:var(--muted);font-size:13px;text-align:center;margin-top:10px">Salva nello storico con la data di oggi e svuota questa pagina.</p>
 </section>
 
-<section class="summary">
-  <h2>Storico</h2>
-  <div id="history"></div><button class="btn" id="clearHistory" style="width:100%;color:var(--red)">Elimina tutto lo storico</button>
+<!-- TAB 4: STORICO -->
+<section class="tabpage" id="tab-storico">
+  <div id="history"></div>
+  <button class="btn" id="clearHistory" style="width:100%;color:var(--red)">Elimina tutto lo storico</button>
 </section>
 
-<div class="footerbar"><div class="inner">
-  <button class="btn" id="clearBtn">Azzera quantità</button>
-  <button class="btn primary" id="goOrders">Vedi lista (<span id="count">0</span>)</button>
-</div></div>
+<nav class="bottomnav"><div class="inner">
+  <button class="navbtn active" data-tab="ordine"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ordine</button>
+  <button class="navbtn" data-tab="liste"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Liste</button>
+  <button class="navbtn" data-tab="oggi"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Oggi <span class="badge" id="count" style="display:none">0</span></span></button>
+  <button class="navbtn" data-tab="storico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Storico</button>
+</div></nav>
 <div class="toast" id="toast">Copiato</div>
 
 <script>
@@ -148,200 +167,202 @@ const DEFAULT_DATA = [
  {name:"LATTICINI",items:[["MOZZARELLA",""],["STRACCIATELLA",""],["BUFALA","kg"]]}
 ].map(c=>({name:c.name,items:c.items.map(n=>Array.isArray(n)?{name:n[0],unit:n[1]}:{name:n,unit:""})}));
 
+
 let data;
 try{ data = JSON.parse(localStorage.getItem("oktoberfest_data")) || structuredClone(DEFAULT_DATA); }
 catch(e){ data = structuredClone(DEFAULT_DATA); }
 let qty = {};
 try{ qty = JSON.parse(localStorage.getItem("oktoberfest_qty")) || {}; }catch(e){}
-data.forEach(c=>c.items.forEach(it=>{if(it.name==="STOVL POWER")it.name="STOVIL POWER";if(it.unit==="pz")it.unit=""}));
-let history=[];
+let history = [];
 try{ history = JSON.parse(localStorage.getItem("oktoberfest_history")) || []; }catch(e){}
-let pendingImport=null;
+data.forEach(c=>c.items.forEach(it=>{if(it.name==="STOVL POWER")it.name="STOVIL POWER";if(it.unit==="pz")it.unit=""}));
 DEFAULT_DATA.forEach(dc=>{if(!data.some(c=>c.name===dc.name))data.push(structuredClone(dc));});
 const key=(c,i)=>c+"||"+i;
 const std=n=>{n=String(n).trim().toLowerCase();return n?n[0].toUpperCase()+n.slice(1):n;};
 data.forEach(c=>c.items.forEach(it=>{const nn=std(it.name);if(nn!==it.name){const ok=key(c.name,it.name);if(qty[ok]!==undefined){qty[key(c.name,nn)]=qty[ok];delete qty[ok];}it.name=nn;}}));
 Object.keys(qty).forEach(k=>{if(Array.isArray(qty[k]))qty[k].forEach(m=>m.name=std(m.name));});
-history.forEach(h=>h.groups.forEach(g=>{if(g.items){g.items.forEach(x=>x.name=std(x.name));g.lines=g.items.map(x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`);}}));
 {const marr=data.find(c=>c.name==="MARR");if(marr){
   const si=marr.items.findIndex(it=>it.name.toUpperCase()==="SALE");
   if(si>=0)marr.items.splice(si,1,{name:"Sale grosso",unit:""},{name:"Sale fino",unit:""});
   if(!marr.items.some(it=>it.name.toUpperCase()==="HAMBURGER"))marr.items.push({name:"Hamburger",unit:""});
 }}
-let openCompany = data[0]?.name || "";
+let selCompany = data[0]?.name || "";
 let manageSel = data[0]?.name || "";
+let pendingImport = null;
+let openHist = null;
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-
 function save(){localStorage.setItem("oktoberfest_data",JSON.stringify(data));localStorage.setItem("oktoberfest_qty",JSON.stringify(qty));localStorage.setItem("oktoberfest_history",JSON.stringify(history));}
-function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1600);}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1700);}
+function copyText(text){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>toast("Lista copiata")).catch(()=>fallbackCopy(text));else fallbackCopy(text);}
+function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Lista copiata");}
 
 function selectedFor(company){
   const out=[];
-  company.items.forEach(it=>{const q=Number(qty[key(company.name,it.name)]||0); if(q>0){let u=it.unit||"";if(u.includes("/"))u=(qty.__unit__||{})[key(company.name,it.name)]||u.split("/")[0].trim();out.push({name:it.name,qty:q,unit:u});}});
+  company.items.forEach(it=>{const q=Number(qty[key(company.name,it.name)]||0);
+    if(q>0){let u=it.unit||"";if(u.includes("/"))u=(qty.__unit__||{})[key(company.name,it.name)]||u.split("/")[0].trim();out.push({name:it.name,qty:q,unit:u});}});
   (qty["__manual__"+company.name]||[]).forEach(m=>out.push(m));
   return out;
 }
-function orderText(company){
-  const lines=selectedFor(company).map(x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`);
-  return company.name+"\n"+lines.join("\n");
+const line=x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`;
+function currentGroups(){
+  const groups=data.filter(c=>selectedFor(c).length).map(c=>({name:c.name,lines:selectedFor(c).map(line),items:selectedFor(c)}));
+  if((qty.__extra__||[]).length)groups.push({name:"EXTRA",lines:qty.__extra__.map(line),items:qty.__extra__});
+  return groups;
 }
 
 function render(){
-  const q=$("#search").value.trim().toLowerCase();
-  $("#companies").innerHTML=data.map(c=>{
-    const items=c.items.filter(it=>!q||c.name.toLowerCase().includes(q)||it.name.toLowerCase().includes(q));
-    if(q && !items.length) return "";
-    const sel=selectedFor(c).length;
-    const isOpen=q?true:openCompany===c.name;
-    return `<section class="company ${isOpen?"open":""}">
-      <button class="chead" data-company="${esc(c.name)}">
-        <span class="cname">${esc(c.name)}</span>
-        ${sel?`<span class="badge">${sel} selezionati</span>`:""}
-        <span class="chev">›</span>
-      </button>
-      <div class="items">
-        ${items.map(it=>{const v=Number(qty[key(c.name,it.name)]||0);return `<div class="item ${v>0?"sel":""}">
-          <div><div class="iname">${esc(it.name)}</div>${it.unit?(it.unit.includes("/")?`<select class="unitsel" data-unitsel="${esc(c.name)}" data-item="${esc(it.name)}">${it.unit.split("/").map(u=>u.trim()).map(u=>`<option ${u===((qty.__unit__||{})[key(c.name,it.name)]||it.unit.split("/")[0].trim())?"selected":""}>${esc(u)}</option>`).join("")}</select>`:`<div class="unit">${esc(it.unit)}</div>`):""}</div>
-          <div class="qty">
-            <button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}">−</button>
-            <input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}">
-            <button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}">+</button>
-          </div></div>`}).join("")}
-        <div class="manual">
-          <h3>Aggiungi fuori lista</h3>
-          <div class="row">
-            <input class="input" placeholder="Prodotto" id="man-name-${esc(c.name)}">
-            <input class="input small" type="number" min="0" step="any" placeholder="Qtà" id="man-qty-${esc(c.name)}">
-            <input class="input unitin" placeholder="unità" id="man-unit-${esc(c.name)}">
-            <button class="btn primary" data-manual="${esc(c.name)}">+</button>
-          </div>
-          ${(qty["__manual__"+c.name]||[]).map((m,i)=>`<div class="item sel" style="margin-top:8px;border:1px solid var(--line);border-radius:12px">
-            <div><div class="iname">${esc(m.name)}</div><div class="unit">${m.qty} ${esc(m.unit)} · manuale</div></div>
-            <button class="del" data-delmanual="${esc(c.name)}" data-idx="${i}" aria-label="Elimina">✕</button></div>`).join("")}
-        </div>
+  if(!data.some(c=>c.name===selCompany))selCompany=data[0]?.name||"";
+  if(!data.some(c=>c.name===manageSel))manageSel=data[0]?.name||"";
+  $("#companySel").innerHTML=data.map(c=>`<option ${c.name===selCompany?"selected":""}>${esc(c.name)}</option>`).join("");
+  $("#manageCompany").innerHTML=data.map(c=>`<option ${c.name===manageSel?"selected":""}>${esc(c.name)}</option>`).join("");
+
+  const c=data.find(x=>x.name===selCompany);
+  $("#productList").innerHTML=c?c.items.map(it=>{const v=Number(qty[key(c.name,it.name)]||0);return `<div class="item ${v>0?"sel":""}">
+      <div><div class="iname">${esc(it.name)}</div>
+      ${it.unit?(it.unit.includes("/")?`<select class="unitsel" data-unitsel="${esc(c.name)}" data-item="${esc(it.name)}">${it.unit.split("/").map(u=>u.trim()).map(u=>`<option ${u===((qty.__unit__||{})[key(c.name,it.name)]||it.unit.split("/")[0].trim())?"selected":""}>${esc(u)}</option>`).join("")}</select>`:`<div class="unit">${esc(it.unit)}</div>`):""}
       </div>
-    </section>`;
-  }).join("") || `<div class="empty">Nessun prodotto trovato</div>`;
+      <div class="qty">
+        <button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Meno">−</button>
+        <input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}">
+        <button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Più">+</button>
+      </div></div>`}).join("")+`
+    <div class="manual">
+      <h3>Aggiungi fuori lista (${esc(c.name)})</h3>
+      <div class="row">
+        <input class="input" placeholder="Prodotto" id="manName">
+        <input class="input small" type="number" min="0" step="any" placeholder="Qtà" id="manQty">
+        <input class="input unitin" placeholder="unità" id="manUnit">
+        <button class="btn primary" id="addManual">+</button>
+      </div>
+      ${(qty["__manual__"+c.name]||[]).map((m,i)=>`<div class="item sel" style="margin-top:8px;border:1px solid var(--line);border-radius:12px">
+        <div><div class="iname">${esc(m.name)}</div><div class="unit">${m.qty}${m.unit?" "+esc(m.unit):""} · manuale</div></div>
+        <button class="del" data-delmanual="${i}" aria-label="Elimina">✕</button></div>`).join("")}
+    </div>`:`<div class="empty">Nessuna azienda</div>`;
+  const am=$("#addManual");
+  if(am)am.onclick=()=>{const name=std($("#manName").value),q=Number($("#manQty").value),u=$("#manUnit").value.trim();
+    if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
+    (qty["__manual__"+selCompany] ||= []).push({name,qty:q,unit:u});render();};
 
   $("#extraList").innerHTML=(qty.__extra__||[]).map((m,i)=>`<div class="item sel" style="margin-top:8px;border:1px solid var(--line);border-radius:12px">
     <div><div class="iname">${esc(m.name)}</div><div class="unit">${m.qty}${m.unit?" "+esc(m.unit):""}</div></div>
     <button class="del" data-delextra="${i}" aria-label="Elimina">✕</button></div>`).join("");
-  const orders=data.filter(c=>selectedFor(c).length);
-  $("#count").textContent=orders.reduce((a,c)=>a+selectedFor(c).length,0)+(qty.__extra__||[]).length;
-  $("#orders").innerHTML=(orders.length||(qty.__extra__||[]).length)?orders.map(c=>`<div class="order">
-      <h3>${esc(c.name)}</h3><pre>${esc(orderText(c).split("\n").slice(1).join("\n"))}</pre>
-      <button class="copy" data-copy="${esc(c.name)}">Copia lista ${esc(c.name)}</button>
-    </div>`).join("")+((qty.__extra__||[]).length?`<div class="order"><h3>EXTRA</h3><pre>${esc((qty.__extra__).map(x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`).join("\n"))}</pre><button class="copy" data-copyextra="1">Copia lista EXTRA</button></div>`:""):`<div class="empty">Seleziona i prodotti qui sopra: la lista pronta da copiare apparirà qui, separata per azienda.</div>`;
 
-  $("#history").innerHTML=history.length?history.map(h=>`<div class="hist">
-    <h3>${esc(new Date(h.date).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</h3>
-    <pre>${esc(h.groups.map(g=>g.name+"\n"+g.lines.join("\n")).join("\n\n"))}</pre>
-    <div class="row"><button class="btn" data-hcopy="${h.id}">Copia</button><button class="btn" data-hrestore="${h.id}">Ricarica</button><button class="btn" data-hdel="${h.id}" style="color:var(--red)">Elimina</button></div>
-  </div>`).join(""):`<div class="empty">Nessuna lista salvata. Premi "💾 Salva lista (Save list)".</div>`;
-  renderManage();
-  save();
-}
-
-function renderManage(){
-  const sel=$("#manageCompany");
-  if(!data.some(c=>c.name===manageSel)) manageSel=data[0]?.name||"";
-  sel.innerHTML=data.map(c=>`<option ${c.name===manageSel?"selected":""}>${esc(c.name)}</option>`).join("");
-  const c=data.find(x=>x.name===manageSel);
-  $("#manageItems").innerHTML=c?c.items.map((it,i)=>`<div class="mrow">
+  const mc=data.find(x=>x.name===manageSel);
+  $("#manageItems").innerHTML=mc?mc.items.map((it,i)=>`<div class="mrow">
     <input class="input" value="${esc(it.name)}" data-mname="${i}">
     <input class="input" value="${esc(it.unit||"")}" data-munit="${i}" placeholder="unità">
     <button class="del" data-mdel="${i}" aria-label="Elimina">✕</button>
   </div>`).join(""):"";
+
+  const groups=currentGroups();
+  const total=groups.reduce((a,g)=>a+g.items.length,0);
+  $("#count").textContent=total;$("#count").style.display=total?"inline-block":"none";
+  $("#orders").innerHTML=groups.length?groups.map(g=>`<div class="order">
+      <h3>${esc(g.name)}</h3><pre>${esc(g.lines.join("\n"))}</pre>
+      <button class="copy" data-copygroup="${esc(g.name)}">Copia lista ${esc(g.name)}</button>
+    </div>`).join(""):`<div class="empty">Nessuna quantità registrata.<br>Vai su Ordine e inserisci le quantità.</div>`;
+
+  $("#history").innerHTML=history.length?history.map(h=>`<div class="hist ${openHist===h.id?"open":""}">
+    <button class="histhead" data-hist="${h.id}">${esc(new Date(h.date).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}<span class="chev">›</span></button>
+    <div class="histbody">
+      <pre>${esc(h.groups.map(g=>g.name+"\n"+g.lines.join("\n")).join("\n\n"))}</pre>
+      <div class="row">
+        <button class="btn primary" data-hrestore="${h.id}" style="flex:2">Riporta in Oggi</button>
+        <button class="btn" data-hcopy="${h.id}">Copia</button>
+        <button class="btn" data-hdel="${h.id}" style="color:var(--red)">Elimina</button>
+      </div>
+    </div></div>`).join(""):`<div class="empty">Nessuna lista salvata.</div>`;
+  save();
 }
 
+function switchTab(name){
+  document.querySelectorAll(".tabpage").forEach(p=>p.classList.toggle("active",p.id==="tab-"+name));
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
 document.addEventListener("click",e=>{
-  const head=e.target.closest("[data-company]");
-  if(head){openCompany=openCompany===head.dataset.company?"":head.dataset.company;render();return;}
   const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]");
   if(inc||dec){const b=inc||dec,k=key(b.dataset.inc||b.dataset.dec,b.dataset.item);qty[k]=Math.max(0,Number(qty[k]||0)+(inc?1:-1));if(!qty[k])delete qty[k];render();return;}
-  const man=e.target.closest("[data-manual]");
-  if(man){const c=man.dataset.manual,name=std(document.getElementById("man-name-"+c).value),q=Number(document.getElementById("man-qty-"+c).value),u=document.getElementById("man-unit-"+c).value.trim()||"";
-    if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
-    (qty["__manual__"+c] ||= []).push({name,qty:q,unit:u});render();return;}
   const dm=e.target.closest("[data-delmanual]");
-  if(dm){qty["__manual__"+dm.dataset.delmanual].splice(Number(dm.dataset.idx),1);render();return;}
-  const cp=e.target.closest("[data-copy]");
-  if(cp){const c=data.find(x=>x.name===cp.dataset.copy);const text=orderText(c);
-    if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>toast("Lista copiata")).catch(()=>fallbackCopy(text));}
-    else fallbackCopy(text);return;}
-  const ce=e.target.closest("[data-copyextra]");
-  if(ce){const text="EXTRA\n"+(qty.__extra__||[]).map(x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`).join("\n");
-    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>toast("Lista copiata")).catch(()=>fallbackCopy(text));else fallbackCopy(text);return;}
+  if(dm){qty["__manual__"+selCompany].splice(Number(dm.dataset.delmanual),1);render();return;}
   const de=e.target.closest("[data-delextra]");
   if(de){qty.__extra__.splice(Number(de.dataset.delextra),1);render();return;}
-  const hc=e.target.closest("[data-hcopy]"),hr=e.target.closest("[data-hrestore]"),hd=e.target.closest("[data-hdel]");
-  if(hc||hr||hd){const h=history.find(x=>String(x.id)===String((hc||hr||hd).dataset.hcopy||(hc||hr||hd).dataset.hrestore||(hc||hr||hd).dataset.hdel));
-    if(hc&&h){const text=h.groups.map(g=>g.name+"\n"+g.lines.join("\n")).join("\n\n");
-      if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>toast("Lista copiata")).catch(()=>fallbackCopy(text));else fallbackCopy(text);}
-    if(hd&&h&&confirm("Eliminare questa lista dallo storico?")){history=history.filter(x=>x.id!==h.id);render();}
-    if(hr&&h){restoreHistory(h);}
-    return;}
+  const cp=e.target.closest("[data-copygroup]");
+  if(cp){const g=currentGroups().find(x=>x.name===cp.dataset.copygroup);if(g)copyText(g.name+"\n"+g.lines.join("\n"));return;}
   const md=e.target.closest("[data-mdel]");
   if(md){const c=data.find(x=>x.name===manageSel);c.items.splice(Number(md.dataset.mdel),1);render();return;}
+  const hh=e.target.closest("[data-hist]");
+  if(hh){const id=Number(hh.dataset.hist);openHist=openHist===id?null:id;render();return;}
+  const hc=e.target.closest("[data-hcopy]"),hr=e.target.closest("[data-hrestore]"),hd=e.target.closest("[data-hdel]");
+  if(hc||hr||hd){const h=history.find(x=>String(x.id)===String((hc||hr||hd).dataset.hcopy||(hc||hr||hd).dataset.hrestore||(hc||hr||hd).dataset.hdel));
+    if(!h)return;
+    if(hc)copyText(h.groups.map(g=>g.name+"\n"+g.lines.join("\n")).join("\n\n"));
+    if(hd&&confirm("Eliminare questa lista dallo storico?")){history=history.filter(x=>x.id!==h.id);render();}
+    if(hr)restoreHistory(h);
+    return;}
 });
-function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Lista copiata");}
-
 document.addEventListener("change",e=>{
   if(e.target.matches("[data-unitsel]")){(qty.__unit__ ||= {})[key(e.target.dataset.unitsel,e.target.dataset.item)]=e.target.value;render();return;}
-  if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=Number(e.target.value);if(v>0)qty[k]=v;else delete qty[k];render();}
-  if(e.target.id==="manageCompany"){manageSel=e.target.value;renderManage();}
+  if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=Number(e.target.value);if(v>0)qty[k]=v;else delete qty[k];render();return;}
+  if(e.target.id==="companySel"){selCompany=e.target.value;render();return;}
+  if(e.target.id==="manageCompany"){manageSel=e.target.value;render();return;}
   if(e.target.matches("[data-mname],[data-munit]")){
     const c=data.find(x=>x.name===manageSel);
     if(e.target.dataset.mname!==undefined)c.items[Number(e.target.dataset.mname)].name=std(e.target.value)||c.items[Number(e.target.dataset.mname)].name;
-    if(e.target.dataset.munit!==undefined)c.items[Number(e.target.dataset.munit)].unit=e.target.value.trim()||"";
+    if(e.target.dataset.munit!==undefined)c.items[Number(e.target.dataset.munit)].unit=e.target.value.trim();
     render();
   }
 });
-$("#search").addEventListener("input",render);
-$("#manageBtn").onclick=()=>{$("#manage").classList.toggle("show");renderManage();};
-$("#addCompany").onclick=()=>{const n=$("#newCompany").value.trim().toUpperCase();if(!n)return;
-  if(data.some(c=>c.name===n)){toast("Azienda già presente");return;}
-  data.push({name:n,items:[]});manageSel=n;openCompany=n;$("#newCompany").value="";render();};
-$("#addItem").onclick=()=>{const c=data.find(x=>x.name===manageSel),n=std($("#newItem").value),u=$("#newUnit").value.trim()||"";if(!c||!n)return;
-  c.items.push({name:n,unit:u});$("#newItem").value="";render();};
-$("#renameCompany").onclick=()=>{const c=data.find(x=>x.name===manageSel);if(!c)return;const n=prompt("Nuovo nome azienda",c.name);
-  if(n&&n.trim()){c.name=n.trim().toUpperCase();manageSel=c.name;openCompany=c.name;render();}};
-$("#deleteCompany").onclick=()=>{if(!manageSel)return;if(!confirm("Eliminare "+manageSel+" e tutti i suoi prodotti?"))return;
-  data=data.filter(c=>c.name!==manageSel);manageSel=data[0]?.name||"";render();};
-$("#clearBtn").onclick=()=>{if(!confirm("Azzerare tutte le quantità?"))return;qty={};render();};
-$("#goOrders").onclick=()=>document.querySelector(".summary").scrollIntoView({behavior:"smooth"});
 
+$("#resetCompany").onclick=()=>{const c=data.find(x=>x.name===selCompany);if(!c)return;
+  if(!confirm("Azzerare le quantità di "+selCompany+"?"))return;
+  c.items.forEach(it=>delete qty[key(c.name,it.name)]);delete qty["__manual__"+c.name];render();toast("Quantità azzerate");};
+$("#togglePaste").onclick=()=>{const b=$("#pasteBox");const open=b.style.display==="none";b.style.display=open?"block":"none";$("#togglePaste").textContent=open?"−":"+";};
 $("#addExtra").onclick=()=>{const name=std($("#extraName").value),q=Number($("#extraQty").value),u=$("#extraUnit").value.trim();
   if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
   (qty.__extra__ ||= []).push({name,qty:q,unit:u});$("#extraName").value="";$("#extraQty").value="";$("#extraUnit").value="";render();};
-function currentGroups(){
-  const groups=data.filter(c=>selectedFor(c).length).map(c=>({name:c.name,lines:selectedFor(c).map(x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`),items:selectedFor(c)}));
-  if((qty.__extra__||[]).length)groups.push({name:"EXTRA",lines:qty.__extra__.map(x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`),items:qty.__extra__});
-  return groups;
-}
-$("#clearHistory").onclick=()=>{if(!history.length){toast("Storico vuoto");return;}if(!confirm("Eliminare tutte le liste salvate?"))return;history=[];render();toast("Storico eliminato");};
+$("#addCompany").onclick=()=>{const n=$("#newCompany").value.trim().toUpperCase();if(!n)return;
+  if(data.some(c=>c.name===n)){toast("Azienda già presente");return;}
+  data.push({name:n,items:[]});manageSel=n;selCompany=n;$("#newCompany").value="";render();};
+$("#addItem").onclick=()=>{const c=data.find(x=>x.name===manageSel),n=std($("#newItem").value),u=$("#newUnit").value.trim();if(!c||!n)return;
+  c.items.push({name:n,unit:u});$("#newItem").value="";$("#newUnit").value="";render();};
+$("#renameCompany").onclick=()=>{const c=data.find(x=>x.name===manageSel);if(!c)return;const n=prompt("Nuovo nome azienda",c.name);
+  if(n&&n.trim()){c.name=n.trim().toUpperCase();manageSel=c.name;selCompany=c.name;render();}};
+$("#deleteCompany").onclick=()=>{if(!manageSel)return;if(!confirm("Eliminare "+manageSel+" e tutti i suoi prodotti?"))return;
+  data=data.filter(c=>c.name!==manageSel);manageSel=data[0]?.name||"";render();};
+
 $("#saveHistory").onclick=()=>{const groups=currentGroups();
   if(!groups.length){toast("La lista è vuota");return;}
   history.unshift({id:Date.now(),date:new Date().toISOString(),groups});
-  render();toast("Salvata nello storico");};
+  qty={};openHist=history[0].id;render();toast("Salvata nello storico");switchTab("storico");};
+$("#clearHistory").onclick=()=>{if(!history.length){toast("Storico vuoto");return;}
+  if(!confirm("Eliminare tutte le liste salvate?"))return;history=[];render();toast("Storico eliminato");};
 function restoreHistory(h){
-  if(!confirm("Ricaricare questa lista? Le quantità attuali saranno sostituite."))return;
+  if(!confirm("Riportare questa lista in Oggi? Le quantità attuali saranno sostituite."))return;
   qty={};
   h.groups.forEach(g=>{
     if(g.name==="EXTRA"){qty.__extra__=(g.items||[]).map(x=>({...x}));return;}
-    let c=data.find(x=>x.name===g.name);if(!c){c={name:g.name,items:[]};data.push(c);}
-    (g.items||[]).forEach(x=>{if(!c.items.some(it=>it.name===x.name))c.items.push({name:x.name,unit:x.unit||""});qty[key(c.name,x.name)]=x.qty;});
+    const c=data.find(x=>x.name===g.name);
+    (g.items||[]).forEach(x=>{
+      const it=c?c.items.find(i=>i.name===x.name):null;
+      if(it)qty[key(c.name,it.name)]=x.qty;
+      else if(c)(qty["__manual__"+c.name] ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});
+      else(qty.__extra__ ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});
+    });
   });
-  render();toast("Lista ricaricata");window.scrollTo({top:0,behavior:"smooth"});
+  render();toast("Lista riportata in Oggi");switchTab("oggi");
 }
+
 function parseImport(text){
   const groups=[];let cur=null;
   const known=data.map(c=>c.name.toUpperCase());
   text.split(/\r?\n/).forEach(raw=>{
     const line=raw.trim();if(!line)return;
-    const clean=line.replace(/^[\-•*\s]+/,"").replace(/[:：]\s*$/,"").trim();
+    const clean=line.replace(/^[-•*\s]+/,"").replace(/[:：]\s*$/,"").trim();
     if(known.includes(clean.toUpperCase())||(/^[A-ZÀ-Ù][A-ZÀ-Ù0-9 .&'\/-]{1,30}$/.test(clean)&&!/\d\s*$/.test(clean)&&!line.startsWith("-")&&!line.includes(":"))){
       cur={name:clean.toUpperCase(),items:[]};groups.push(cur);return;
     }
@@ -363,9 +384,10 @@ $("#analyzeImport").onclick=()=>{
   const groups=parseImport($("#importText").value);
   if(!groups.length){toast("Nessun prodotto riconosciuto");$("#importPreview").innerHTML="";pendingImport=null;return;}
   pendingImport=groups;
-  const text=groups.map(g=>g.name+"\n"+g.items.map(x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`).join("\n")).join("\n\n");
+  const text=groups.map(g=>g.name+"\n"+g.items.map(line).join("\n")).join("\n\n");
   $("#importPreview").innerHTML=`<div class="preview">${esc(text)}</div>
-    <div class="row" style="margin-top:10px"><button class="btn primary" id="confirmImport">Conferma importazione</button><button class="btn" id="cancelImport">Annulla</button></div>`;
+    <div class="row" style="margin-top:10px"><button class="btn primary" id="confirmImport" style="flex:1">Conferma importazione</button><button class="btn" id="cancelImport">Annulla</button></div>`;
+  $("#cancelImport").onclick=()=>{pendingImport=null;$("#importPreview").innerHTML="";};
   $("#confirmImport").onclick=()=>{
     const unmatched=[];
     const norm=w=>w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
@@ -381,15 +403,16 @@ $("#analyzeImport").onclick=()=>{
           if(c.name.toUpperCase()===g.name)score+=100;
           if(score>bestScore){bestScore=score;best={c,it};}
         }));
-        if(best){const k=key(best.c.name,best.it.name);qty[k]=Number(qty[k]||0)+x.qty;}
+        if(best){const k=key(best.c.name,best.it.name);qty[k]=Number(qty[k]||0)+x.qty;selCompany=best.c.name;}
         else unmatched.push(x);
       });
     });
-    openCompany=pendingImport[0]?.name||openCompany;pendingImport=null;$("#importPreview").innerHTML="";$("#importText").value="";render();toast("Lista importata");
+    pendingImport=null;$("#importText").value="";$("#importPreview").innerHTML="";
+    render();toast("Quantità inserite");
     if(unmatched.length){
       const opts=data.map(c=>c.items.map(it=>`<option value="${esc(c.name)}||${esc(it.name)}">${esc(c.name)} — ${esc(it.name)}</option>`).join("")).join("");
       $("#importPreview").innerHTML=`<div class="preview">⚠️ Non trovati nella lista (${unmatched.length}). Selezionali manualmente:</div>`+
-        unmatched.map((x,i)=>`<div class="row" style="margin-top:10px;align-items:center">
+        unmatched.map((x,i)=>`<div class="row" style="margin-top:10px">
           <div style="flex:1;font-weight:600">${esc(x.name)}: ${x.qty}</div>
           <select class="input" id="unmatched-${i}" style="flex:2">${opts}</select>
           <button class="btn primary" data-assign="${i}" data-qtyv="${x.qty}">OK</button></div>`).join("");
@@ -400,11 +423,10 @@ $("#analyzeImport").onclick=()=>{
         if(!document.querySelector("[data-assign]"))$("#importPreview").innerHTML="";
         toast("Assegnato");
       });
-      $("#importPanel").scrollIntoView({behavior:"smooth"});
-    }else window.scrollTo({top:0,behavior:"smooth"});
+    }
   };
-  $("#cancelImport").onclick=()=>{pendingImport=null;$("#importPreview").innerHTML="";};
 };
+
 render();
 if("serviceWorker" in navigator){let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloaded){reloaded=true;location.reload();}});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});}
 </script>

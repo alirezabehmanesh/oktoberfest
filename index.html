@@ -73,7 +73,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical;font-size:15px}
 </head>
 <body>
 <header>
-  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 11</span></div></div>
+  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 12</span></div></div>
   <button class="btn" id="manageBtn">Gestisci liste</button>
 </header>
 
@@ -367,15 +367,24 @@ $("#analyzeImport").onclick=()=>{
   $("#importPreview").innerHTML=`<div class="preview">${esc(text)}</div>
     <div class="row" style="margin-top:10px"><button class="btn primary" id="confirmImport">Conferma importazione</button><button class="btn" id="cancelImport">Annulla</button></div>`;
   $("#confirmImport").onclick=()=>{
+    const norm=w=>w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
     pendingImport.forEach(g=>{
-      if(g.name==="EXTRA"){qty.__extra__=g.items.map(x=>({...x}));return;}
-      const c=data.find(x=>x.name.toUpperCase()===g.name);
       g.items.forEach(x=>{
-        const it=c?c.items.find(i=>i.name.toUpperCase()===x.name):null;
-        if(it){qty[key(c.name,it.name)]=x.qty;
-          if(x.unit&&it.unit.includes("/")){(qty.__unit__ ||= {})[key(c.name,it.name)]=x.unit;}
-        }else if(c){(qty["__manual__"+c.name] ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});}
-        else{(qty.__extra__ ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});}
+        const words=x.name.split(/\s+/).map(norm).filter(Boolean);
+        const first=words[0];
+        let best=null,bestScore=-1;
+        data.forEach(c=>c.items.forEach(it=>{
+          const iw=it.name.split(/\s+/).map(norm).filter(Boolean);
+          if(iw[0]!==first)return;
+          let score=words.filter(w=>iw.includes(w)).length*10-iw.length;
+          if(c.name.toUpperCase()===g.name)score+=100;
+          if(score>bestScore){bestScore=score;best={c,it};}
+        }));
+        if(best){const k=key(best.c.name,best.it.name);qty[k]=Number(qty[k]||0)+x.qty;}
+        else if(g.name==="EXTRA"){(qty.__extra__ ||= []).push({name:x.name,qty:x.qty,unit:""});}
+        else{const c=data.find(v=>v.name.toUpperCase()===g.name);
+          if(c)(qty["__manual__"+c.name] ||= []).push({name:x.name,qty:x.qty,unit:""});
+          else(qty.__extra__ ||= []).push({name:x.name,qty:x.qty,unit:""});}
       });
     });
     openCompany=pendingImport[0]?.name||openCompany;pendingImport=null;$("#importPreview").innerHTML="";$("#importText").value="";render();toast("Lista importata");window.scrollTo({top:0,behavior:"smooth"});

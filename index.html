@@ -71,7 +71,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <body>
 <header>
   <h1>Oktoberfest</h1>
-  <div class="sub">Ordini fornitori · Versione 14</div>
+  <div class="sub">Ordini fornitori · Versione 15</div>
 </header>
 
 <!-- TAB 1: ORDINE -->
@@ -338,7 +338,7 @@ $("#deleteCompany").onclick=()=>{if(!manageSel)return;if(!confirm("Eliminare "+m
 $("#saveHistory").onclick=()=>{const groups=currentGroups();
   if(!groups.length){toast("La lista è vuota");return;}
   history.unshift({id:Date.now(),date:new Date().toISOString(),groups});
-  qty={};openHist=history[0].id;render();toast("Salvata nello storico");switchTab("storico");};
+  qty={};$("#importText").value="";$("#importPreview").innerHTML="";openHist=history[0].id;render();toast("Salvata nello storico");switchTab("storico");};
 $("#clearHistory").onclick=()=>{if(!history.length){toast("Storico vuoto");return;}
   if(!confirm("Eliminare tutte le liste salvate?"))return;history=[];render();toast("Storico eliminato");};
 function restoreHistory(h){

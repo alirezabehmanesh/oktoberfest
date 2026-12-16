@@ -73,7 +73,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical;font-size:15px}
 </head>
 <body>
 <header>
-  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 5</span></div></div>
+  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 6</span></div></div>
   <button class="btn" id="manageBtn">Gestisci liste</button>
 </header>
 
@@ -158,12 +158,17 @@ let history=[];
 try{ history = JSON.parse(localStorage.getItem("oktoberfest_history")) || []; }catch(e){}
 let pendingImport=null;
 DEFAULT_DATA.forEach(dc=>{if(!data.some(c=>c.name===dc.name))data.push(structuredClone(dc));});
+const key=(c,i)=>c+"||"+i;
+const std=n=>{n=String(n).trim().toLowerCase();return n?n[0].toUpperCase()+n.slice(1):n;};
+data.forEach(c=>c.items.forEach(it=>{const nn=std(it.name);if(nn!==it.name){const ok=key(c.name,it.name);if(qty[ok]!==undefined){qty[key(c.name,nn)]=qty[ok];delete qty[ok];}it.name=nn;}}));
+Object.keys(qty).forEach(k=>{if(Array.isArray(qty[k]))qty[k].forEach(m=>m.name=std(m.name));});
+history.forEach(h=>h.groups.forEach(g=>{if(g.items){g.items.forEach(x=>x.name=std(x.name));g.lines=g.items.map(x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`);}}));
 let openCompany = data[0]?.name || "";
 let manageSel = data[0]?.name || "";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const key=(c,i)=>c+"||"+i;
+
 function save(){localStorage.setItem("oktoberfest_data",JSON.stringify(data));localStorage.setItem("oktoberfest_qty",JSON.stringify(qty));localStorage.setItem("oktoberfest_history",JSON.stringify(history));}
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1600);}
 
@@ -252,7 +257,7 @@ document.addEventListener("click",e=>{
   const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]");
   if(inc||dec){const b=inc||dec,k=key(b.dataset.inc||b.dataset.dec,b.dataset.item);qty[k]=Math.max(0,Number(qty[k]||0)+(inc?1:-1));if(!qty[k])delete qty[k];render();return;}
   const man=e.target.closest("[data-manual]");
-  if(man){const c=man.dataset.manual,name=document.getElementById("man-name-"+c).value.trim(),q=Number(document.getElementById("man-qty-"+c).value),u=document.getElementById("man-unit-"+c).value.trim()||"";
+  if(man){const c=man.dataset.manual,name=std(document.getElementById("man-name-"+c).value),q=Number(document.getElementById("man-qty-"+c).value),u=document.getElementById("man-unit-"+c).value.trim()||"";
     if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
     (qty["__manual__"+c] ||= []).push({name,qty:q,unit:u});render();return;}
   const dm=e.target.closest("[data-delmanual]");
@@ -283,7 +288,7 @@ document.addEventListener("change",e=>{
   if(e.target.id==="manageCompany"){manageSel=e.target.value;renderManage();}
   if(e.target.matches("[data-mname],[data-munit]")){
     const c=data.find(x=>x.name===manageSel);
-    if(e.target.dataset.mname!==undefined)c.items[Number(e.target.dataset.mname)].name=e.target.value.trim()||c.items[Number(e.target.dataset.mname)].name;
+    if(e.target.dataset.mname!==undefined)c.items[Number(e.target.dataset.mname)].name=std(e.target.value)||c.items[Number(e.target.dataset.mname)].name;
     if(e.target.dataset.munit!==undefined)c.items[Number(e.target.dataset.munit)].unit=e.target.value.trim()||"";
     render();
   }
@@ -293,7 +298,7 @@ $("#manageBtn").onclick=()=>{$("#manage").classList.toggle("show");renderManage(
 $("#addCompany").onclick=()=>{const n=$("#newCompany").value.trim().toUpperCase();if(!n)return;
   if(data.some(c=>c.name===n)){toast("Azienda già presente");return;}
   data.push({name:n,items:[]});manageSel=n;openCompany=n;$("#newCompany").value="";render();};
-$("#addItem").onclick=()=>{const c=data.find(x=>x.name===manageSel),n=$("#newItem").value.trim().toUpperCase(),u=$("#newUnit").value.trim()||"";if(!c||!n)return;
+$("#addItem").onclick=()=>{const c=data.find(x=>x.name===manageSel),n=std($("#newItem").value),u=$("#newUnit").value.trim()||"";if(!c||!n)return;
   c.items.push({name:n,unit:u});$("#newItem").value="";render();};
 $("#renameCompany").onclick=()=>{const c=data.find(x=>x.name===manageSel);if(!c)return;const n=prompt("Nuovo nome azienda",c.name);
   if(n&&n.trim()){c.name=n.trim().toUpperCase();manageSel=c.name;openCompany=c.name;render();}};
@@ -302,7 +307,7 @@ $("#deleteCompany").onclick=()=>{if(!manageSel)return;if(!confirm("Eliminare "+m
 $("#clearBtn").onclick=()=>{if(!confirm("Azzerare tutte le quantità?"))return;qty={};render();};
 $("#goOrders").onclick=()=>document.querySelector(".summary").scrollIntoView({behavior:"smooth"});
 
-$("#addExtra").onclick=()=>{const name=$("#extraName").value.trim().toUpperCase(),q=Number($("#extraQty").value),u=$("#extraUnit").value.trim();
+$("#addExtra").onclick=()=>{const name=std($("#extraName").value),q=Number($("#extraQty").value),u=$("#extraUnit").value.trim();
   if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
   (qty.__extra__ ||= []).push({name,qty:q,unit:u});$("#extraName").value="";$("#extraQty").value="";$("#extraUnit").value="";render();};
 function currentGroups(){
@@ -337,8 +342,8 @@ function parseImport(text){
     const colon=clean.match(/^(.+?)\s*[:：]\s*(\d+(?:[.,]\d+)?)\s*([A-Za-zÀ-ù%]*)$/);
     const tail=clean.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*([A-Za-zÀ-ù%]*)$/);
     const m=colon||tail;
-    if(m){name=m[1].trim().toUpperCase();q=Number(m[2].replace(",","."));u=(m[3]||"").trim();}
-    else{name=clean.toUpperCase();q=1;}
+    if(m){name=std(m[1]);q=Number(m[2].replace(",","."));u=(m[3]||"").trim();}
+    else{name=std(clean);q=1;}
     if(!cur){cur={name:"EXTRA",items:[]};groups.push(cur);}
     cur.items.push({name,qty:q,unit:u});
   });

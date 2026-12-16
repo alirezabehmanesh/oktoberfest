@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#171512">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Oktoberfest">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Oktoberfest — Ordini</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#211d16;--muted:#776f60;--line:#e3dccc;--accent:#b45309;--accent2:#92400e;--green:#257a4a;--red:#b3261e;--radius:16px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 96px);max-width:760px;margin:auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 2px 14px}
+h1{font-size:28px;line-height:1;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin-top:6px}
+button,input,select{font:inherit}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 13px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn:active{transform:scale(.98)}
+.search{width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;font-size:16px;outline:none;margin-bottom:12px}
+.company{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+.chead{width:100%;display:flex;align-items:center;gap:10px;padding:16px;border:0;background:transparent;text-align:left;cursor:pointer}
+.cname{font-size:19px;font-weight:750;letter-spacing:.01em;flex:1}
+.badge{background:#f3e2cf;color:var(--accent2);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.chev{color:var(--muted);transition:.2s;font-size:20px}
+.open .chev{transform:rotate(90deg)}
+.items{display:none;border-top:1px solid var(--line)}
+.open .items{display:block}
+.item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:11px 14px;border-bottom:1px solid #eee6d8}
+.item:last-child{border-bottom:0}
+.item.sel{background:#fff7e8}
+.iname{font-size:15px;font-weight:600;line-height:1.25}
+.unit{color:var(--muted);font-size:12px;margin-top:2px}
+.qty{display:flex;align-items:center;gap:6px}
+.qbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:white;font-size:20px;line-height:1;cursor:pointer}
+.qin{width:52px;height:38px;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:16px;font-weight:700;background:white}
+.manual{padding:14px;border-top:1px dashed var(--line);background:#fbf7ee}
+.manual h3,.manage h3{margin:0 0 10px;font-size:15px}
+.row{display:flex;gap:8px}.row>*{min-width:0}
+.input{flex:1;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;font-size:15px}
+.small{width:74px;flex:none}.unitin{width:76px;flex:none}
+.summary{margin-top:18px}
+.summary h2{font-size:20px;margin:0 2px 10px}
+.order{background:#211d16;color:#fff8ec;border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.order h3{margin:0 0 10px;font-size:18px}
+.order pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.55;margin:0 0 14px}
+.copy{width:100%;background:#25d366;border:0;color:#07351a;border-radius:12px;padding:13px;font-weight:800;font-size:16px;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:22px 10px}
+.manage{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.manage.show{display:block}
+.manage .note{color:var(--muted);font-size:13px;line-height:1.45}
+.mrow{display:grid;grid-template-columns:1fr 76px auto;gap:7px;margin:8px 0;align-items:center}
+.del{border:0;background:#fdeceb;color:var(--red);border-radius:10px;padding:10px 11px;font-weight:700}
+select.input{appearance:none}
+.footerbar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);background:rgba(244,241,234,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.footerbar .inner{max-width:732px;margin:auto;display:flex;gap:8px}
+.footerbar .btn{flex:1;padding:13px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#211d16;color:white;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;font-weight:700;z-index:5;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:430px){.qin{width:46px}.qbtn{width:34px;height:34px}.iname{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 1</span></div></div>
+  <button class="btn" id="manageBtn">Gestisci liste</button>
+</header>
+
+<section class="manage" id="manage">
+  <h3>Gestisci aziende e prodotti</h3>
+  <p class="note">Qui puoi aggiungere o eliminare aziende e prodotti e cambiare l'unità di misura di ogni prodotto. Le modifiche restano salvate su questo telefono.</p>
+  <div class="row" style="margin:12px 0">
+    <input class="input" id="newCompany" placeholder="Nuova azienda">
+    <button class="btn primary" id="addCompany">Aggiungi</button>
+  </div>
+  <select class="input" id="manageCompany" style="width:100%"></select>
+  <div id="manageItems"></div>
+  <div class="row" style="margin-top:12px">
+    <input class="input" id="newItem" placeholder="Nuovo prodotto">
+    <input class="input unitin" id="newUnit" placeholder="pz" value="pz">
+    <button class="btn primary" id="addItem">Aggiungi</button>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="renameCompany">Rinomina azienda</button>
+    <button class="btn" id="deleteCompany" style="color:var(--red)">Elimina azienda</button>
+  </div>
+</section>
+
+<input class="search" id="search" type="search" placeholder="Cerca prodotto o azienda">
+<main id="companies"></main>
+
+<section class="summary">
+  <h2>Lista da inviare</h2>
+  <div id="orders"></div>
+</section>
+
+<div class="footerbar"><div class="inner">
+  <button class="btn" id="clearBtn">Azzera quantità</button>
+  <button class="btn primary" id="goOrders">Vedi lista (<span id="count">0</span>)</button>
+</div></div>
+<div class="toast" id="toast">Copiato</div>
+
+<script>
+const DEFAULT_DATA = [
+ {name:"FINE FOOD",items:["PANINO","PANE CLUB","TACOS","CIPS DI CIPOLLA","CIPOLLA CARAMELLATA","SALSA BURGER","HAMBURGER VEGANO","CHEDDAR","CETRIOLI SOTTO ACETO","TORTILLAS","SMASH DI POLLO"]},
+ {name:"MARR",items:["GRAN MISTO VERDURE","MORTADELLA","PORCHETTA","SPALLA MAIALE","PROSCIUTTO CRUDO","PICANHA","PINSA","TUORLO","PANNA SPRAY","ARROSTICINI","ZAMPINA","FALDA","PELATI","UOVA","POLLO","MARGARINA","OLIO","PECORINO GRATTUGIATO","TARTARE MANZO","BURRO","ACETO","PRIMA BLANCA","SPINCO","PANINO","MASCARPONE","NUTELLA","FARINA P23","LATTE","SALE","ZUCCHERO","GRAVA","DATTERINO GIALLO","BBQ GRANDE","MAIO GRANDE","KETCHUP GRANDE","SPENCER ROLL","BRESAOLA","ENTRECOTE","SMASH BURGER","HAM 150 GR","HAM 300 GR","LONZA DI MAIALE","MAGIA DI LIMONE","SALMONE SFILLETTATO","CAROTE TAGLIATE","PANCETTA","SCAMORZA NON TAGLIATA"]},
+ {name:"METRO",items:["SOUFFLE","FARINA PISTACCHIO","NOCI","INSALATA LOLLO","SPINACINO","VASCHETTA TAKE AWAY","SCAMORZA NON TAGLIATA","BRODO IN POLVERE","FONDO BRUNO","PEPE NERO IN POLVERE","PAPRIKA DOLCE","SENAPE IN POLVERE","VALERIANA","TOPPING FRUTTI DI BOSCO","TOPPING CARAMELLO","TOPPING PISTACCHIO","YOGURT","TABASCO","PANE NO GLUTINE","SALSA YOGURT","SALSA SENAPE","LE SPEZIE PEPE VERDE","GLASSA BALSAMICO","PANE PITA","SAVOIARDI","ZUCCHERO AL VELO","CACAO","PHILADELFIA","PIADINA","PINSE","LIEVITO","GRANELLA DI MANDORLE","VANIGLIA","BICARBONATO","DETERSIVO PIATTI","FORNONET","MAIS","CAFE'","BISCOTTI DIGESTIVE","GUACAMOLE","SALSA ALLE ERBE","GRANELLA DI NOCCIOLA","GLASSA AL LIMONE","CAROTE TAGLIATE","MOZZARELLA PER PIASTRARE","INSALATA FREDDA DI PATATE"]},
+ {name:"CIPPONE",items:["BOCKWURT","WEISSWURT","NORIMBERGA","WURSTEL 43 CM","CRAUTI","BRETZEL"]},
+ {name:"SABINO",items:["BOBINA","PEZZE GRANDE","SPUGNA","CARTA FORNO","STOVL POWER","BRILL POWER","SGRASSATORE SANITECH","RETINE","BUSTE TRASPARENTE 90x120","PELLICOLA","ALLUMINIO","STECCONI","GUANTI NERI L","SAPONE MANI","SHOPPER","BUSTE SOTTOVUOTO 16x24","BUSTE SOTTOVUOTO 20x30","BUSTE SOTTOVUOTO 25x35","BUSTE SOTTOVUOTO 30x40","DETERSIVO PAVIMENTI","CANDEGINA","CARTA PESCE"]}
+].map(c=>({name:c.name,items:c.items.map(n=>({name:n,unit:"pz"}))}));
+
+let data;
+try{ data = JSON.parse(localStorage.getItem("oktoberfest_data")) || structuredClone(DEFAULT_DATA); }
+catch(e){ data = structuredClone(DEFAULT_DATA); }
+let qty = {};
+try{ qty = JSON.parse(localStorage.getItem("oktoberfest_qty")) || {}; }catch(e){}
+let openCompany = data[0]?.name || "";
+let manageSel = data[0]?.name || "";
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const key=(c,i)=>c+"||"+i;
+function save(){localStorage.setItem("oktoberfest_data",JSON.stringify(data));localStorage.setItem("oktoberfest_qty",JSON.stringify(qty));}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1600);}
+
+function selectedFor(company){
+  const out=[];
+  company.items.forEach(it=>{const q=Number(qty[key(company.name,it.name)]||0); if(q>0) out.push({name:it.name,qty:q,unit:it.unit||"pz"});});
+  (qty["__manual__"+company.name]||[]).forEach(m=>out.push(m));
+  return out;
+}
+function orderText(company){
+  const lines=selectedFor(company).map(x=>`- ${x.name}: ${x.qty} ${x.unit}`);
+  return company.name+"\n"+lines.join("\n");
+}
+
+function render(){
+  const q=$("#search").value.trim().toLowerCase();
+  $("#companies").innerHTML=data.map(c=>{
+    const items=c.items.filter(it=>!q||c.name.toLowerCase().includes(q)||it.name.toLowerCase().includes(q));
+    if(q && !items.length) return "";
+    const sel=selectedFor(c).length;
+    const isOpen=q?true:openCompany===c.name;
+    return `<section class="company ${isOpen?"open":""}">
+      <button class="chead" data-company="${esc(c.name)}">
+        <span class="cname">${esc(c.name)}</span>
+        ${sel?`<span class="badge">${sel} selezionati</span>`:""}
+        <span class="chev">›</span>
+      </button>
+      <div class="items">
+        ${items.map(it=>{const v=Number(qty[key(c.name,it.name)]||0);return `<div class="item ${v>0?"sel":""}">
+          <div><div class="iname">${esc(it.name)}</div><div class="unit">${esc(it.unit||"pz")}</div></div>
+          <div class="qty">
+            <button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}">−</button>
+            <input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}">
+            <button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}">+</button>
+          </div></div>`}).join("")}
+        <div class="manual">
+          <h3>Aggiungi fuori lista</h3>
+          <div class="row">
+            <input class="input" placeholder="Prodotto" id="man-name-${esc(c.name)}">
+            <input class="input small" type="number" min="0" step="any" placeholder="Qtà" id="man-qty-${esc(c.name)}">
+            <input class="input unitin" placeholder="pz" value="pz" id="man-unit-${esc(c.name)}">
+            <button class="btn primary" data-manual="${esc(c.name)}">+</button>
+          </div>
+          ${(qty["__manual__"+c.name]||[]).map((m,i)=>`<div class="item sel" style="margin-top:8px;border:1px solid var(--line);border-radius:12px">
+            <div><div class="iname">${esc(m.name)}</div><div class="unit">${m.qty} ${esc(m.unit)} · manuale</div></div>
+            <button class="del" data-delmanual="${esc(c.name)}" data-idx="${i}">Elimina</button></div>`).join("")}
+        </div>
+      </div>
+    </section>`;
+  }).join("") || `<div class="empty">Nessun prodotto trovato</div>`;
+
+  const orders=data.filter(c=>selectedFor(c).length);
+  $("#count").textContent=orders.reduce((a,c)=>a+selectedFor(c).length,0);
+  $("#orders").innerHTML=orders.length?orders.map(c=>`<div class="order">
+      <h3>${esc(c.name)}</h3><pre>${esc(orderText(c).split("\n").slice(1).join("\n"))}</pre>
+      <button class="copy" data-copy="${esc(c.name)}">Copia lista ${esc(c.name)}</button>
+    </div>`).join(""):`<div class="empty">Seleziona i prodotti qui sopra: la lista pronta da copiare apparirà qui, separata per azienda.</div>`;
+
+  renderManage();
+  save();
+}
+
+function renderManage(){
+  const sel=$("#manageCompany");
+  if(!data.some(c=>c.name===manageSel)) manageSel=data[0]?.name||"";
+  sel.innerHTML=data.map(c=>`<option ${c.name===manageSel?"selected":""}>${esc(c.name)}</option>`).join("");
+  const c=data.find(x=>x.name===manageSel);
+  $("#manageItems").innerHTML=c?c.items.map((it,i)=>`<div class="mrow">
+    <input class="input" value="${esc(it.name)}" data-mname="${i}">
+    <input class="input" value="${esc(it.unit||"pz")}" data-munit="${i}" placeholder="unità">
+    <button class="del" data-mdel="${i}">Elimina</button>
+  </div>`).join(""):"";
+}
+
+document.addEventListener("click",e=>{
+  const head=e.target.closest("[data-company]");
+  if(head){openCompany=openCompany===head.dataset.company?"":head.dataset.company;render();return;}
+  const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]");
+  if(inc||dec){const b=inc||dec,k=key(b.dataset.inc||b.dataset.dec,b.dataset.item);qty[k]=Math.max(0,Number(qty[k]||0)+(inc?1:-1));if(!qty[k])delete qty[k];render();return;}
+  const man=e.target.closest("[data-manual]");
+  if(man){const c=man.dataset.manual,name=document.getElementById("man-name-"+c).value.trim(),q=Number(document.getElementById("man-qty-"+c).value),u=document.getElementById("man-unit-"+c).value.trim()||"pz";
+    if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
+    (qty["__manual__"+c] ||= []).push({name,qty:q,unit:u});render();return;}
+  const dm=e.target.closest("[data-delmanual]");
+  if(dm){qty["__manual__"+dm.dataset.delmanual].splice(Number(dm.dataset.idx),1);render();return;}
+  const cp=e.target.closest("[data-copy]");
+  if(cp){const c=data.find(x=>x.name===cp.dataset.copy);const text=orderText(c);
+    if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>toast("Lista copiata")).catch(()=>fallbackCopy(text));}
+    else fallbackCopy(text);return;}
+  const md=e.target.closest("[data-mdel]");
+  if(md){const c=data.find(x=>x.name===manageSel);c.items.splice(Number(md.dataset.mdel),1);render();return;}
+});
+function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Lista copiata");}
+
+document.addEventListener("change",e=>{
+  if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=Number(e.target.value);if(v>0)qty[k]=v;else delete qty[k];render();}
+  if(e.target.id==="manageCompany"){manageSel=e.target.value;renderManage();}
+  if(e.target.matches("[data-mname],[data-munit]")){
+    const c=data.find(x=>x.name===manageSel);
+    if(e.target.dataset.mname!==undefined)c.items[Number(e.target.dataset.mname)].name=e.target.value.trim()||c.items[Number(e.target.dataset.mname)].name;
+    if(e.target.dataset.munit!==undefined)c.items[Number(e.target.dataset.munit)].unit=e.target.value.trim()||"pz";
+    render();
+  }
+});
+$("#search").addEventListener("input",render);
+$("#manageBtn").onclick=()=>{$("#manage").classList.toggle("show");renderManage();};
+$("#addCompany").onclick=()=>{const n=$("#newCompany").value.trim().toUpperCase();if(!n)return;
+  if(data.some(c=>c.name===n)){toast("Azienda già presente");return;}
+  data.push({name:n,items:[]});manageSel=n;openCompany=n;$("#newCompany").value="";render();};
+$("#addItem").onclick=()=>{const c=data.find(x=>x.name===manageSel),n=$("#newItem").value.trim().toUpperCase(),u=$("#newUnit").value.trim()||"pz";if(!c||!n)return;
+  c.items.push({name:n,unit:u});$("#newItem").value="";render();};
+$("#renameCompany").onclick=()=>{const c=data.find(x=>x.name===manageSel);if(!c)return;const n=prompt("Nuovo nome azienda",c.name);
+  if(n&&n.trim()){c.name=n.trim().toUpperCase();manageSel=c.name;openCompany=c.name;render();}};
+$("#deleteCompany").onclick=()=>{if(!manageSel)return;if(!confirm("Eliminare "+manageSel+" e tutti i suoi prodotti?"))return;
+  data=data.filter(c=>c.name!==manageSel);manageSel=data[0]?.name||"";render();};
+$("#clearBtn").onclick=()=>{if(!confirm("Azzerare tutte le quantità?"))return;qty={};render();};
+$("#goOrders").onclick=()=>document.querySelector(".summary").scrollIntoView({behavior:"smooth"});
+
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

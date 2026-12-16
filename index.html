@@ -73,7 +73,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical;font-size:15px}
 </head>
 <body>
 <header>
-  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 4</span></div></div>
+  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 5</span></div></div>
   <button class="btn" id="manageBtn">Gestisci liste</button>
 </header>
 
@@ -144,7 +144,9 @@ const DEFAULT_DATA = [
  {name:"METRO",items:["SOUFFLE","FARINA PISTACCHIO","NOCI","INSALATA LOLLO","SPINACINO","VASCHETTA TAKE AWAY","SCAMORZA NON TAGLIATA","BRODO IN POLVERE","FONDO BRUNO","PEPE NERO IN POLVERE","PAPRIKA DOLCE","SENAPE IN POLVERE","VALERIANA","TOPPING FRUTTI DI BOSCO","TOPPING CARAMELLO","TOPPING PISTACCHIO","YOGURT","TABASCO","PANE NO GLUTINE","SALSA YOGURT","SALSA SENAPE","LE SPEZIE PEPE VERDE","GLASSA BALSAMICO","PANE PITA","SAVOIARDI","ZUCCHERO AL VELO","CACAO","PHILADELFIA","PIADINA","PINSE","LIEVITO","GRANELLA DI MANDORLE","VANIGLIA","BICARBONATO","DETERSIVO PIATTI","FORNONET","MAIS","CAFE'","BISCOTTI DIGESTIVE","GUACAMOLE","SALSA ALLE ERBE","GRANELLA DI NOCCIOLA","GLASSA AL LIMONE","CAROTE TAGLIATE","MOZZARELLA PER PIASTRARE","INSALATA FREDDA DI PATATE"]},
  {name:"CIPPONE",items:["BOCKWURT","WEISSWURT","NORIMBERGA","WURSTEL 43 CM","CRAUTI","BRETZEL"]},
  {name:"SABINO",items:["BOBINA","PEZZE GRANDE","SPUGNA","CARTA FORNO","STOVIL POWER","BRILL POWER","SGRASSATORE SANITECH","RETINE","BUSTE TRASPARENTE 90x120","PELLICOLA","ALLUMINIO","STECCONI","GUANTI NERI L","SAPONE MANI","SHOPPER","BUSTE SOTTOVUOTO 16x24","BUSTE SOTTOVUOTO 20x30","BUSTE SOTTOVUOTO 25x35","BUSTE SOTTOVUOTO 30x40","DETERSIVO PAVIMENTI","CANDEGINA","CARTA PESCE"]}
-].map(c=>({name:c.name,items:c.items.map(n=>({name:n,unit:""}))}));
+,{name:"FRUTTIVENDOLO",items:[["POMODORI INSALATARI","kg/cassetta"],["POMODORINI","kg/cassetta"],["PATATE","kg"],["INSALATA LOLLO","cassetta"],["INSALATA ICEBERG","cassetta"],["RUCOLA","cassetta"],["VERZA ROSSA","pz"],["VERZA BIANCA","pz"]]},
+ {name:"LATTICINI",items:[["MOZZARELLA",""],["STRACCIATELLA",""],["BUFALA","kg"]]}
+].map(c=>({name:c.name,items:c.items.map(n=>Array.isArray(n)?{name:n[0],unit:n[1]}:{name:n,unit:""})}));
 
 let data;
 try{ data = JSON.parse(localStorage.getItem("oktoberfest_data")) || structuredClone(DEFAULT_DATA); }
@@ -155,6 +157,7 @@ data.forEach(c=>c.items.forEach(it=>{if(it.name==="STOVL POWER")it.name="STOVIL 
 let history=[];
 try{ history = JSON.parse(localStorage.getItem("oktoberfest_history")) || []; }catch(e){}
 let pendingImport=null;
+DEFAULT_DATA.forEach(dc=>{if(!data.some(c=>c.name===dc.name))data.push(structuredClone(dc));});
 let openCompany = data[0]?.name || "";
 let manageSel = data[0]?.name || "";
 

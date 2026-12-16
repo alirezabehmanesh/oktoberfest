@@ -73,7 +73,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical;font-size:15px}
 </head>
 <body>
 <header>
-  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 12</span></div></div>
+  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 13</span></div></div>
   <button class="btn" id="manageBtn">Gestisci liste</button>
 </header>
 
@@ -367,6 +367,7 @@ $("#analyzeImport").onclick=()=>{
   $("#importPreview").innerHTML=`<div class="preview">${esc(text)}</div>
     <div class="row" style="margin-top:10px"><button class="btn primary" id="confirmImport">Conferma importazione</button><button class="btn" id="cancelImport">Annulla</button></div>`;
   $("#confirmImport").onclick=()=>{
+    const unmatched=[];
     const norm=w=>w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
     pendingImport.forEach(g=>{
       g.items.forEach(x=>{
@@ -381,13 +382,26 @@ $("#analyzeImport").onclick=()=>{
           if(score>bestScore){bestScore=score;best={c,it};}
         }));
         if(best){const k=key(best.c.name,best.it.name);qty[k]=Number(qty[k]||0)+x.qty;}
-        else if(g.name==="EXTRA"){(qty.__extra__ ||= []).push({name:x.name,qty:x.qty,unit:""});}
-        else{const c=data.find(v=>v.name.toUpperCase()===g.name);
-          if(c)(qty["__manual__"+c.name] ||= []).push({name:x.name,qty:x.qty,unit:""});
-          else(qty.__extra__ ||= []).push({name:x.name,qty:x.qty,unit:""});}
+        else unmatched.push(x);
       });
     });
-    openCompany=pendingImport[0]?.name||openCompany;pendingImport=null;$("#importPreview").innerHTML="";$("#importText").value="";render();toast("Lista importata");window.scrollTo({top:0,behavior:"smooth"});
+    openCompany=pendingImport[0]?.name||openCompany;pendingImport=null;$("#importPreview").innerHTML="";$("#importText").value="";render();toast("Lista importata");
+    if(unmatched.length){
+      const opts=data.map(c=>c.items.map(it=>`<option value="${esc(c.name)}||${esc(it.name)}">${esc(c.name)} — ${esc(it.name)}</option>`).join("")).join("");
+      $("#importPreview").innerHTML=`<div class="preview">⚠️ Non trovati nella lista (${unmatched.length}). Selezionali manualmente:</div>`+
+        unmatched.map((x,i)=>`<div class="row" style="margin-top:10px;align-items:center">
+          <div style="flex:1;font-weight:600">${esc(x.name)}: ${x.qty}</div>
+          <select class="input" id="unmatched-${i}" style="flex:2">${opts}</select>
+          <button class="btn primary" data-assign="${i}" data-qtyv="${x.qty}">OK</button></div>`).join("");
+      document.querySelectorAll("[data-assign]").forEach(b=>b.onclick=()=>{
+        const v=document.getElementById("unmatched-"+b.dataset.assign).value;
+        qty[v]=Number(qty[v]||0)+Number(b.dataset.qtyv);
+        b.closest(".row").remove();render();
+        if(!document.querySelector("[data-assign]"))$("#importPreview").innerHTML="";
+        toast("Assegnato");
+      });
+      $("#importPanel").scrollIntoView({behavior:"smooth"});
+    }else window.scrollTo({top:0,behavior:"smooth"});
   };
   $("#cancelImport").onclick=()=>{pendingImport=null;$("#importPreview").innerHTML="";};
 };

@@ -73,7 +73,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical;font-size:15px}
 </head>
 <body>
 <header>
-  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 10</span></div></div>
+  <div><h1>Oktoberfest</h1><div class="sub">Ordini fornitori · <span id="ver">Versione 11</span></div></div>
   <button class="btn" id="manageBtn">Gestisci liste</button>
 </header>
 
@@ -369,13 +369,13 @@ $("#analyzeImport").onclick=()=>{
   $("#confirmImport").onclick=()=>{
     pendingImport.forEach(g=>{
       if(g.name==="EXTRA"){qty.__extra__=g.items.map(x=>({...x}));return;}
-      let c=data.find(x=>x.name.toUpperCase()===g.name);
-      if(!c){c={name:g.name,items:[]};data.push(c);}
+      const c=data.find(x=>x.name.toUpperCase()===g.name);
       g.items.forEach(x=>{
-        let it=c.items.find(i=>i.name.toUpperCase()===x.name);
-        if(!it){it={name:x.name,unit:x.unit||""};c.items.push(it);}
-        else if(x.unit&&!it.unit)it.unit=x.unit;
-        qty[key(c.name,it.name)]=x.qty;
+        const it=c?c.items.find(i=>i.name.toUpperCase()===x.name):null;
+        if(it){qty[key(c.name,it.name)]=x.qty;
+          if(x.unit&&it.unit.includes("/")){(qty.__unit__ ||= {})[key(c.name,it.name)]=x.unit;}
+        }else if(c){(qty["__manual__"+c.name] ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});}
+        else{(qty.__extra__ ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});}
       });
     });
     openCompany=pendingImport[0]?.name||openCompany;pendingImport=null;$("#importPreview").innerHTML="";$("#importText").value="";render();toast("Lista importata");window.scrollTo({top:0,behavior:"smooth"});

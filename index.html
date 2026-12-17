@@ -72,7 +72,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <body>
 <header>
   <h1>Oktoberfest</h1>
-  <div class="sub">Ordini fornitori · Versione 16</div>
+  <div class="sub">Ordini fornitori · Versione 17</div>
 </header>
 
 <!-- TAB 1: ORDINE -->
@@ -133,6 +133,13 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
       <button class="btn" id="renameCompany" style="flex:1">Rinomina azienda</button>
       <button class="btn" id="deleteCompany" style="flex:1;color:var(--red)">Elimina azienda</button>
     </div>
+  </div>
+  <div class="panel">
+    <h3>Backup dati</h3>
+    <p class="note">Prima di eliminare l'icona dalla schermata Home, copia il backup e conservalo. Per ripristinarlo, incollalo qui sotto.</p>
+    <div class="row" style="margin-bottom:10px"><button class="btn primary" id="exportBackup" style="flex:1">Copia backup</button></div>
+    <textarea class="input" id="backupText" placeholder="Incolla qui il backup per ripristinarlo"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="importBackup" style="flex:1">Ripristina backup</button></div>
   </div>
 </section>
 
@@ -428,6 +435,12 @@ $("#analyzeImport").onclick=()=>{
   };
 };
 
+$("#exportBackup").onclick=()=>copyText(JSON.stringify({data,qty,history}));
+$("#importBackup").onclick=()=>{try{const b=JSON.parse($("#backupText").value);
+  if(!Array.isArray(b.data))throw 0;
+  if(!confirm("Ripristinare il backup? I dati attuali saranno sostituiti."))return;
+  data=b.data;qty=b.qty||{};history=b.history||[];selCompany=data[0]?.name||"";manageSel=selCompany;render();toast("Backup ripristinato");
+}catch(e){toast("Backup non valido");}};
 render();
 if("serviceWorker" in navigator){let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloaded){reloaded=true;location.reload();}});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});}
 </script>

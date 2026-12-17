@@ -72,7 +72,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <body>
 <header>
   <h1>Oktoberfest</h1>
-  <div class="sub">Ordini fornitori · Versione 22</div>
+  <div class="sub">Ordini fornitori · Versione 23</div>
 </header>
 
 <!-- TAB 1: ORDINE -->
@@ -193,9 +193,9 @@ function fallbackCopy(text){const t=document.createElement("textarea");t.value=t
 
 function selectedFor(company){
   const out=[];
-  company.items.forEach(it=>{const q=Number(qty[key(company.name,it.name)]||0);
+  company.items.forEach(it=>{if(company.name==="MARR"&&it.name==="Panino")return;const q=Number(qty[key(company.name,it.name)]||0);
     if(q>0){let u=it.unit||"";if(u.includes("/"))u=(qty.__unit__||{})[key(company.name,it.name)]||u.split("/")[0].trim();out.push({name:it.name,qty:q,unit:u});}});
-  if(company.name==="MARR"&&qty.__panino__)out.push({name:"Panino",qty:"",unit:""});
+  if(company.name==="MARR"&&qty.__panino__){const pq=Number(qty[key("MARR","Panino")]||0);out.push(pq>0?{name:"Panino",qty:pq,unit:"ct"}:{name:"Panino",qty:"",unit:""});}
   (qty["__manual__"+company.name]||[]).forEach(m=>out.push(m));
   return out;
 }
@@ -216,7 +216,7 @@ function render(){
       <div><div class="iname">${esc(it.name)}</div>
       ${it.unit?(it.unit.includes("/")?`<select class="unitsel" data-unitsel="${esc(c.name)}" data-item="${esc(it.name)}">${it.unit.split("/").map(u=>u.trim()).map(u=>`<option ${u===((qty.__unit__||{})[key(c.name,it.name)]||it.unit.split("/")[0].trim())?"selected":""}>${esc(u)}</option>`).join("")}</select>`:`<div class="unit">${esc(it.unit)}</div>`):""}
       </div>
-      ${(c.name==="MARR"&&it.name==="Panino")?`<label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="paninoCheck" ${qty.__panino__?"checked":""} style="width:26px;height:26px;accent-color:var(--accent)">In lista</label>`:`<div class="qty">
+      ${(c.name==="MARR"&&it.name==="Panino")?`<div style="display:flex;align-items:center;gap:10px"><label style="display:flex;align-items:center;gap:6px;font-weight:600"><input type="checkbox" id="paninoCheck" ${qty.__panino__?"checked":""} style="width:26px;height:26px;accent-color:var(--accent)">In lista</label><div class="qty"><button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Meno">−</button><input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}"><button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Più">+</button></div></div>`:`<div class="qty">
         <button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Meno">−</button>
         <input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}">
         <button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Più">+</button>

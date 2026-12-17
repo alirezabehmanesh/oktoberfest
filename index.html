@@ -14,7 +14,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#faf3e7;--card:#fffdf7;--ink:#2a1c10;--muted:#857463;--line:#e8dbc6;--accent:#c2410c;--accent-soft:#fdeeda;--green:#1e7a46;--red:#b3261e;--radius:16px}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html,body{min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 92px);max-width:720px;margin:auto}
 header{margin:2px 2px 16px}
 h1{font-size:27px;line-height:1;margin:0;letter-spacing:-.02em}
@@ -58,8 +58,8 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 .histbody{display:none;border-top:1px solid var(--line);padding:16px}
 .hist.open .histbody{display:block}
 .histbody pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.55;margin:0 0 14px}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,247,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);z-index:10}
-.bottomnav .inner{max-width:688px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.bottomnav{position:fixed;transform:translateZ(0);-webkit-transform:translateZ(0);left:0;right:0;bottom:0;background:rgba(255,253,247,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);z-index:10}
+.bottomnav .inner{max-width:688px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .navbtn{border:0;background:transparent;color:var(--muted);border-radius:12px;padding:7px 2px 5px;font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px}
 .navbtn svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .navbtn.active{color:var(--accent);background:var(--accent-soft)}
@@ -72,7 +72,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <body>
 <header>
   <h1>Oktoberfest</h1>
-  <div class="sub">Ordini fornitori · Versione 17</div>
+  <div class="sub">Ordini fornitori · Versione 18</div>
 </header>
 
 <!-- TAB 1: ORDINE -->
@@ -108,41 +108,6 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
   </div>
 </section>
 
-<!-- TAB 2: LISTE -->
-<section class="tabpage" id="tab-liste">
-  <div class="row" style="margin-bottom:14px">
-    <select class="input" id="manageCompany" aria-label="Azienda"></select>
-  </div>
-  <div class="panel">
-    <h3>Prodotti</h3>
-    <p class="note">Cambia nome e unità, elimina con ✕. Unità doppia: scrivi kg/cassetta.</p>
-    <div id="manageItems"></div>
-    <div class="row" style="margin-top:12px">
-      <input class="input" id="newItem" placeholder="Nuovo prodotto">
-      <input class="input unitin" id="newUnit" placeholder="unità">
-      <button class="btn primary" id="addItem">Aggiungi</button>
-    </div>
-  </div>
-  <div class="panel">
-    <h3>Aziende</h3>
-    <div class="row" style="margin-bottom:10px">
-      <input class="input" id="newCompany" placeholder="Nuova azienda">
-      <button class="btn primary" id="addCompany">Aggiungi</button>
-    </div>
-    <div class="row">
-      <button class="btn" id="renameCompany" style="flex:1">Rinomina azienda</button>
-      <button class="btn" id="deleteCompany" style="flex:1;color:var(--red)">Elimina azienda</button>
-    </div>
-  </div>
-  <div class="panel">
-    <h3>Backup dati</h3>
-    <p class="note">Prima di eliminare l'icona dalla schermata Home, copia il backup e conservalo. Per ripristinarlo, incollalo qui sotto.</p>
-    <div class="row" style="margin-bottom:10px"><button class="btn primary" id="exportBackup" style="flex:1">Copia backup</button></div>
-    <textarea class="input" id="backupText" placeholder="Incolla qui il backup per ripristinarlo"></textarea>
-    <div class="row" style="margin-top:10px"><button class="btn" id="importBackup" style="flex:1">Ripristina backup</button></div>
-  </div>
-</section>
-
 <!-- TAB 3: OGGI -->
 <section class="tabpage" id="tab-oggi">
   <div id="orders"></div>
@@ -153,12 +118,19 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <!-- TAB 4: STORICO -->
 <section class="tabpage" id="tab-storico">
   <div id="history"></div>
-  <button class="btn" id="clearHistory" style="width:100%;color:var(--red)">Elimina tutto lo storico</button>
+  <button class="btn" id="clearHistory" style="width:100%;color:var(--red);margin-bottom:14px">Elimina tutto lo storico</button>
+  <div class="panel">
+    <h3>Backup dati</h3>
+    <p class="note">Prima di eliminare l'icona dalla schermata Home, copia il backup e conservalo. Per ripristinarlo, incollalo qui sotto.</p>
+    <div class="row" style="margin-bottom:10px"><button class="btn primary" id="exportBackup" style="flex:1">Copia backup</button></div>
+    <textarea class="input" id="backupText" placeholder="Incolla qui il backup per ripristinarlo"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="importBackup" style="flex:1">Ripristina backup</button></div>
+  </div>
+
 </section>
 
 <nav class="bottomnav"><div class="inner">
   <button class="navbtn active" data-tab="ordine"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ordine</button>
-  <button class="navbtn" data-tab="liste"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Liste</button>
   <button class="navbtn" data-tab="oggi"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Oggi <span class="badge" id="count" style="display:none">0</span></span></button>
   <button class="navbtn" data-tab="storico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Storico</button>
 </div></nav>
@@ -167,7 +139,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <script>
 const DEFAULT_DATA = [
  {name:"FINE FOOD",items:["PANINO","PANE CLUB","TACOS","CIPS DI CIPOLLA","CIPOLLA CARAMELLATA","SALSA BURGER","HAMBURGER VEGANO","CHEDDAR","CETRIOLI SOTTO ACETO","TORTILLAS","SMASH DI POLLO"]},
- {name:"MARR",items:["GRAN MISTO VERDURE","MORTADELLA","PORCHETTA","SPALLA MAIALE","PROSCIUTTO CRUDO","PICANHA","PINSA","TUORLO","PANNA SPRAY","ARROSTICINI","ZAMPINA","FALDA","PELATI","UOVA","POLLO","MARGARINA","OLIO","PECORINO GRATTUGIATO","TARTARE MANZO","BURRO","ACETO","PRIMA BLANCA","SPINCO","PANINO","MASCARPONE","NUTELLA","FARINA P23","LATTE","SALE GROSSO","SALE FINO","ZUCCHERO","GRAVA","DATTERINO GIALLO","BBQ GRANDE","MAIO GRANDE","KETCHUP GRANDE","SPENCER ROLL","BRESAOLA","ENTRECOTE","SMASH BURGER","HAMBURGER","HAM 150 GR","HAM 300 GR","LONZA DI MAIALE","MAGIA DI LIMONE","SALMONE SFILLETTATO","CAROTE TAGLIATE","PANCETTA","SCAMORZA NON TAGLIATA"]},
+ {name:"MARR",items:["GRAN MISTO VERDURE","MORTADELLA","PORCHETTA","SPALLA MAIALE","PROSCIUTTO CRUDO","PICANHA","PINSA","TUORLO","PANNA SPRAY","ARROSTICINI","ZAMPINA","FALDA","PELATI","UOVA","POLLO","MARGARINA","OLIO","PECORINO GRATTUGIATO","TARTARE MANZO","BURRO","ACETO","PRIMA BLANCA","STINCO","PANINO","MASCARPONE","NUTELLA","FARINA P23","LATTE","SALE GROSSO","SALE FINO","ZUCCHERO","GRANA","DATTERINO GIALLO","BBQ GRANDE","MAIO GRANDE","KETCHUP GRANDE","SPENCER ROLL","BRESAOLA","ENTRECOTE","SMASH BURGER","HAMBURGER 150 GR","HAMBURGER 300 GR","LONZA DI MAIALE","MAGIA DI LIMONE","SALMONE SFILLETTATO","CAROTE TAGLIATE","PANCETTA","SCAMORZA NON TAGLIATA"]},
  {name:"METRO",items:["SOUFFLE","FARINA PISTACCHIO","NOCI","INSALATA LOLLO","SPINACINO","VASCHETTA TAKE AWAY","SCAMORZA NON TAGLIATA","BRODO IN POLVERE","FONDO BRUNO","PEPE NERO IN POLVERE","PAPRIKA DOLCE","SENAPE IN POLVERE","VALERIANA","TOPPING FRUTTI DI BOSCO","TOPPING CARAMELLO","TOPPING PISTACCHIO","YOGURT","TABASCO","PANE NO GLUTINE","SALSA YOGURT","SALSA SENAPE","LE SPEZIE PEPE VERDE","GLASSA BALSAMICO","PANE PITA","SAVOIARDI","ZUCCHERO AL VELO","CACAO","PHILADELFIA","PIADINA","PINSE","LIEVITO","GRANELLA DI MANDORLE","VANIGLIA","BICARBONATO","DETERSIVO PIATTI","FORNONET","MAIS","CAFE'","BISCOTTI DIGESTIVE","GUACAMOLE","SALSA ALLE ERBE","GRANELLA DI NOCCIOLA","GLASSA AL LIMONE","CAROTE TAGLIATE","MOZZARELLA PER PIASTRARE","INSALATA FREDDA DI PATATE"]},
  {name:"CIPPONE",items:["BOCKWURT","WEISSWURT","NORIMBERGA","WURSTEL 43 CM","CRAUTI","BRETZEL"]},
  {name:"SABINO",items:["BOBINA","PEZZE GRANDE","SPUGNA","CARTA FORNO","STOVIL POWER","BRILL POWER","SGRASSATORE SANITECH","RETINE","BUSTE TRASPARENTE 90x120","PELLICOLA","ALLUMINIO","STECCONI","GUANTI NERI L","SAPONE MANI","SHOPPER","BUSTE SOTTOVUOTO 16x24","BUSTE SOTTOVUOTO 20x30","BUSTE SOTTOVUOTO 25x35","BUSTE SOTTOVUOTO 30x40","DETERSIVO PAVIMENTI","CANDEGINA","CARTA PESCE"]}
@@ -186,13 +158,22 @@ try{ history = JSON.parse(localStorage.getItem("oktoberfest_history")) || []; }c
 data.forEach(c=>c.items.forEach(it=>{if(it.name==="STOVL POWER")it.name="STOVIL POWER";if(it.unit==="pz")it.unit=""}));
 DEFAULT_DATA.forEach(dc=>{if(!data.some(c=>c.name===dc.name))data.push(structuredClone(dc));});
 const key=(c,i)=>c+"||"+i;
-const std=n=>{n=String(n).trim().toLowerCase();return n?n[0].toUpperCase()+n.slice(1):n;};
+const std=n=>{n=String(n).trim().toLowerCase();if(!n)return n;const r=n[0].toUpperCase()+n.slice(1);return r==="Guanti neri l"?"Guanti neri L":r;};
 data.forEach(c=>c.items.forEach(it=>{const nn=std(it.name);if(nn!==it.name){const ok=key(c.name,it.name);if(qty[ok]!==undefined){qty[key(c.name,nn)]=qty[ok];delete qty[ok];}it.name=nn;}}));
 Object.keys(qty).forEach(k=>{if(Array.isArray(qty[k]))qty[k].forEach(m=>m.name=std(m.name));});
+data.forEach(c=>c.items.forEach(it=>{
+  const u=it.name.toUpperCase();
+  if(u==="GRAVA")it.name="Grana";
+  if(u==="SPINCO")it.name="Stinco";
+  if(u==="HAM 150 GR"||u==="HAM 15 GR")it.name="Hamburger 150 gr";
+  if(u==="HAM 300 GR")it.name="Hamburger 300 gr";
+  if(u==="GUANTI NERI L")it.name="Guanti neri L";
+}));
 {const marr=data.find(c=>c.name==="MARR");if(marr){
+  marr.items=marr.items.filter(it=>it.name.toUpperCase()!=="HAMBURGER");
   const si=marr.items.findIndex(it=>it.name.toUpperCase()==="SALE");
   if(si>=0)marr.items.splice(si,1,{name:"Sale grosso",unit:""},{name:"Sale fino",unit:""});
-  if(!marr.items.some(it=>it.name.toUpperCase()==="HAMBURGER"))marr.items.push({name:"Hamburger",unit:""});
+  
 }}
 let selCompany = data[0]?.name || "";
 let manageSel = data[0]?.name || "";
@@ -224,18 +205,17 @@ function render(){
   if(!data.some(c=>c.name===selCompany))selCompany=data[0]?.name||"";
   if(!data.some(c=>c.name===manageSel))manageSel=data[0]?.name||"";
   $("#companySel").innerHTML=data.map(c=>`<option ${c.name===selCompany?"selected":""}>${esc(c.name)}</option>`).join("");
-  $("#manageCompany").innerHTML=data.map(c=>`<option ${c.name===manageSel?"selected":""}>${esc(c.name)}</option>`).join("");
 
   const c=data.find(x=>x.name===selCompany);
   $("#productList").innerHTML=c?c.items.map(it=>{const v=Number(qty[key(c.name,it.name)]||0);return `<div class="item ${v>0?"sel":""}">
       <div><div class="iname">${esc(it.name)}</div>
       ${it.unit?(it.unit.includes("/")?`<select class="unitsel" data-unitsel="${esc(c.name)}" data-item="${esc(it.name)}">${it.unit.split("/").map(u=>u.trim()).map(u=>`<option ${u===((qty.__unit__||{})[key(c.name,it.name)]||it.unit.split("/")[0].trim())?"selected":""}>${esc(u)}</option>`).join("")}</select>`:`<div class="unit">${esc(it.unit)}</div>`):""}
       </div>
-      <div class="qty">
+      ${(c.name==="MARR"&&it.name==="Panino")?"":`<div class="qty">
         <button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Meno">−</button>
         <input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}">
         <button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Più">+</button>
-      </div></div>`}).join("")+`
+      </div>`}</div>`}).join("")+`
     <div class="manual">
       <h3>Aggiungi fuori lista (${esc(c.name)})</h3>
       <div class="row">
@@ -257,12 +237,6 @@ function render(){
     <div><div class="iname">${esc(m.name)}</div><div class="unit">${m.qty}${m.unit?" "+esc(m.unit):""}</div></div>
     <button class="del" data-delextra="${i}" aria-label="Elimina">✕</button></div>`).join("");
 
-  const mc=data.find(x=>x.name===manageSel);
-  $("#manageItems").innerHTML=mc?mc.items.map((it,i)=>`<div class="mrow">
-    <input class="input" value="${esc(it.name)}" data-mname="${i}">
-    <input class="input" value="${esc(it.unit||"")}" data-munit="${i}" placeholder="unità">
-    <button class="del" data-mdel="${i}" aria-label="Elimina">✕</button>
-  </div>`).join(""):"";
 
   const groups=currentGroups();
   const total=groups.reduce((a,g)=>a+g.items.length,0);
@@ -301,8 +275,6 @@ document.addEventListener("click",e=>{
   if(de){qty.__extra__.splice(Number(de.dataset.delextra),1);render();return;}
   const cp=e.target.closest("[data-copygroup]");
   if(cp){const g=currentGroups().find(x=>x.name===cp.dataset.copygroup);if(g)copyText(g.name+"\n"+g.lines.join("\n"));return;}
-  const md=e.target.closest("[data-mdel]");
-  if(md){const c=data.find(x=>x.name===manageSel);c.items.splice(Number(md.dataset.mdel),1);render();return;}
   const hh=e.target.closest("[data-hist]");
   if(hh){const id=Number(hh.dataset.hist);openHist=openHist===id?null:id;render();return;}
   const hc=e.target.closest("[data-hcopy]"),hr=e.target.closest("[data-hrestore]"),hd=e.target.closest("[data-hdel]");
@@ -317,13 +289,6 @@ document.addEventListener("change",e=>{
   if(e.target.matches("[data-unitsel]")){(qty.__unit__ ||= {})[key(e.target.dataset.unitsel,e.target.dataset.item)]=e.target.value;render();return;}
   if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=Number(e.target.value);if(v>0)qty[k]=v;else delete qty[k];render();return;}
   if(e.target.id==="companySel"){selCompany=e.target.value;render();return;}
-  if(e.target.id==="manageCompany"){manageSel=e.target.value;render();return;}
-  if(e.target.matches("[data-mname],[data-munit]")){
-    const c=data.find(x=>x.name===manageSel);
-    if(e.target.dataset.mname!==undefined)c.items[Number(e.target.dataset.mname)].name=std(e.target.value)||c.items[Number(e.target.dataset.mname)].name;
-    if(e.target.dataset.munit!==undefined)c.items[Number(e.target.dataset.munit)].unit=e.target.value.trim();
-    render();
-  }
 });
 
 $("#resetCompany").onclick=()=>{const c=data.find(x=>x.name===selCompany);if(!c)return;
@@ -333,15 +298,6 @@ $("#togglePaste").onclick=()=>{const b=$("#pasteBox");const open=b.style.display
 $("#addExtra").onclick=()=>{const name=std($("#extraName").value),q=Number($("#extraQty").value),u=$("#extraUnit").value.trim();
   if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
   (qty.__extra__ ||= []).push({name,qty:q,unit:u});$("#extraName").value="";$("#extraQty").value="";$("#extraUnit").value="";render();};
-$("#addCompany").onclick=()=>{const n=$("#newCompany").value.trim().toUpperCase();if(!n)return;
-  if(data.some(c=>c.name===n)){toast("Azienda già presente");return;}
-  data.push({name:n,items:[]});manageSel=n;selCompany=n;$("#newCompany").value="";render();};
-$("#addItem").onclick=()=>{const c=data.find(x=>x.name===manageSel),n=std($("#newItem").value),u=$("#newUnit").value.trim();if(!c||!n)return;
-  c.items.push({name:n,unit:u});$("#newItem").value="";$("#newUnit").value="";render();};
-$("#renameCompany").onclick=()=>{const c=data.find(x=>x.name===manageSel);if(!c)return;const n=prompt("Nuovo nome azienda",c.name);
-  if(n&&n.trim()){c.name=n.trim().toUpperCase();manageSel=c.name;selCompany=c.name;render();}};
-$("#deleteCompany").onclick=()=>{if(!manageSel)return;if(!confirm("Eliminare "+manageSel+" e tutti i suoi prodotti?"))return;
-  data=data.filter(c=>c.name!==manageSel);manageSel=data[0]?.name||"";render();};
 
 $("#saveHistory").onclick=()=>{const groups=currentGroups();
   if(!groups.length){toast("La lista è vuota");return;}

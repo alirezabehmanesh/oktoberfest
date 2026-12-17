@@ -72,7 +72,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <body>
 <header>
   <h1>Oktoberfest</h1>
-  <div class="sub">Ordini fornitori · Versione 18</div>
+  <div class="sub">Ordini fornitori · Versione 19</div>
 </header>
 
 <!-- TAB 1: ORDINE -->
@@ -191,10 +191,11 @@ function selectedFor(company){
   const out=[];
   company.items.forEach(it=>{const q=Number(qty[key(company.name,it.name)]||0);
     if(q>0){let u=it.unit||"";if(u.includes("/"))u=(qty.__unit__||{})[key(company.name,it.name)]||u.split("/")[0].trim();out.push({name:it.name,qty:q,unit:u});}});
+  if(company.name==="MARR"&&qty.__panino__)out.push({name:"Panino",qty:"",unit:""});
   (qty["__manual__"+company.name]||[]).forEach(m=>out.push(m));
   return out;
 }
-const line=x=>`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`;
+const line=x=>x.qty===""||x.qty===undefined?`- ${x.name}`:`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`;
 function currentGroups(){
   const groups=data.filter(c=>selectedFor(c).length).map(c=>({name:c.name,lines:selectedFor(c).map(line),items:selectedFor(c)}));
   if((qty.__extra__||[]).length)groups.push({name:"EXTRA",lines:qty.__extra__.map(line),items:qty.__extra__});
@@ -211,7 +212,7 @@ function render(){
       <div><div class="iname">${esc(it.name)}</div>
       ${it.unit?(it.unit.includes("/")?`<select class="unitsel" data-unitsel="${esc(c.name)}" data-item="${esc(it.name)}">${it.unit.split("/").map(u=>u.trim()).map(u=>`<option ${u===((qty.__unit__||{})[key(c.name,it.name)]||it.unit.split("/")[0].trim())?"selected":""}>${esc(u)}</option>`).join("")}</select>`:`<div class="unit">${esc(it.unit)}</div>`):""}
       </div>
-      ${(c.name==="MARR"&&it.name==="Panino")?"":`<div class="qty">
+      ${(c.name==="MARR"&&it.name==="Panino")?`<label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="paninoCheck" ${qty.__panino__?"checked":""} style="width:26px;height:26px;accent-color:var(--accent)">In lista</label>`:`<div class="qty">
         <button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Meno">−</button>
         <input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}">
         <button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Più">+</button>
@@ -286,6 +287,7 @@ document.addEventListener("click",e=>{
     return;}
 });
 document.addEventListener("change",e=>{
+  if(e.target.id==="paninoCheck"){qty.__panino__=e.target.checked;render();return;}
   if(e.target.matches("[data-unitsel]")){(qty.__unit__ ||= {})[key(e.target.dataset.unitsel,e.target.dataset.item)]=e.target.value;render();return;}
   if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=Number(e.target.value);if(v>0)qty[k]=v;else delete qty[k];render();return;}
   if(e.target.id==="companySel"){selCompany=e.target.value;render();return;}
@@ -313,7 +315,8 @@ function restoreHistory(h){
     const c=data.find(x=>x.name===g.name);
     (g.items||[]).forEach(x=>{
       const it=c?c.items.find(i=>i.name===x.name):null;
-      if(it)qty[key(c.name,it.name)]=x.qty;
+      if(c&&c.name==="MARR"&&x.name==="Panino"&&(x.qty===""||x.qty===undefined))qty.__panino__=true;
+      else if(it)qty[key(c.name,it.name)]=x.qty;
       else if(c)(qty["__manual__"+c.name] ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});
       else(qty.__extra__ ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});
     });

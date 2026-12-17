@@ -72,7 +72,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <body>
 <header>
   <h1>Oktoberfest</h1>
-  <div class="sub">Ordini fornitori · Versione 23</div>
+  <div class="sub">Ordini fornitori · Versione 24</div>
 </header>
 
 <!-- TAB 1: ORDINE -->
@@ -177,7 +177,7 @@ data.forEach(c=>c.items.forEach(it=>{
   if(si>=0)marr.items.splice(si,1,{name:"Sale grosso",unit:""},{name:"Sale fino",unit:""});
   
 }}
-const UNITS={"FINE FOOD": {"panino": "ct", "pane club": "ct", "tacos": "ct", "cips di cipolla": "ct", "cipolla caramellata": "ct", "salsa burger": "pz", "hamburger vegano": "ct", "cheddar": "ct", "cetrioli sotto aceto": "ct", "tortillas": "ct", "smash di pollo": "ct"}, "MARR": {"gran misto verdure": "ct", "mortadella": "pz", "porchetta": "pz", "spalla maiale": "pz", "prosciutto crudo": "pz", "picanha": "pz", "pinsa": "ct", "tuorlo": "pz", "panna spray": "pz", "arrosticini": "ct", "zampina": "ct", "falda": "pz", "pelati": "ct", "uova": "ct", "pollo": "ct", "margarina": "pz", "olio": "ct", "pecorino grattugiato": "pz", "tartare manzo": "ct", "burro": "pz", "aceto": "ct", "prima blanca": "pz", "stinco": "ct", "panino": "ct", "mascarpone": "kg", "nutella": "pz", "farina p23": "kg", "latte": "ct", "sale grosso": "ct", "sale fino": "ct", "zucchero": "ct", "grana": "pz", "datterino giallo": "ct", "bbq grande": "pz", "maio grande": "pz", "ketchup grande": "pz", "spencer roll": "pz", "bresaola": "pz", "entrecote": "pz", "smash burger": "ct", "hamburger 150 gr": "ct", "hamburger 300 gr": "ct", "lonza di maiale": "pz", "magia di limone": "pz", "salmone sfillettato": "pz", "carote tagliate": "pz", "pancetta": "pz", "scamorza non tagliata": "pz"}, "METRO": {"souffle": "ct", "farina pistacchio": "pz", "noci": "pz", "insalata lollo": "cassetta", "spinacino": "pz", "vaschetta take away": "pz", "scamorza non tagliata": "pz", "brodo in polvere": "pz", "fondo bruno": "pz", "pepe nero in polvere": "pz", "paprika dolce": "pz", "senape in polvere": "pz", "valeriana": "pz", "topping frutti di bosco": "pz", "topping caramello": "pz", "topping pistacchio": "pz", "yogurt": "kg", "tabasco": "pz", "pane no glutine": "ct", "salsa yogurt": "pz", "salsa senape": "pz", "le spezie pepe verde": "pz", "glassa balsamico": "pz", "pane pita": "pz", "savoiardi": "pz", "zucchero al velo": "pz", "cacao": "pz", "philadelfia": "pz", "piadina": "pz", "pinse": "pz", "lievito": "pz", "granella di mandorle": "pz", "vaniglia": "pz", "bicarbonato": "pz", "detersivo piatti": "L", "fornonet": "pz", "mais": "pz", "cafe'": "ct", "biscotti digestive": "pz", "guacamole": "pz", "salsa alle erbe": "pz", "granella di nocciola": "pz", "glassa al limone": "pz", "carote tagliate": "pz", "mozzarella per piastrare": "pz", "insalata fredda di patate": "pz"}, "CIPPONE": {"bockwurt": "pz", "weisswurt": "pz", "norimberga": "pz", "wurstel 43 cm": "pz", "crauti": "pz", "bretzel": "ct"}, "SABINO": {"bobina": "pz", "pezze grande": "pz", "spugna": "paio", "carta forno": "pz", "stovil power": "pz", "brill power": "pz", "sgrassatore sanitech": "pz", "retine": "paio", "buste trasparente 90x120": "ct", "pellicola": "pz", "alluminio": "pz", "stecconi": "pz", "guanti neri l": "pz", "sapone mani": "pz", "shopper": "ct", "buste sottovuoto 16x24": "pz", "buste sottovuoto 20x30": "pz", "buste sottovuoto 25x35": "pz", "buste sottovuoto 30x40": "pz", "detersivo pavimenti": "pz", "candegina": "pz", "carta pesce": "pz"}, "FRUTTIVENDOLO": {"pomodori insalatari": "kg/cassetta", "pomodorini": "kg/cassetta", "patate": "kg", "insalata lollo": "cassetta", "insalata iceberg": "cassetta", "rucola": "cassetta", "verza rossa": "pz", "verza bianca": "pz"}, "LATTICINI": {"mozzarella": "pz", "stracciatella": "pz", "bufala": "kg"}};
+const UNITS={"FINE FOOD": {"panino": "ct", "pane club": "ct", "tacos": "ct", "cips di cipolla": "ct", "cipolla caramellata": "ct", "salsa burger": "pz", "hamburger vegano": "ct", "cheddar": "ct", "cetrioli sotto aceto": "ct", "tortillas": "ct", "smash di pollo": "ct"}, "MARR": {"gran misto verdure": "ct", "mortadella": "pz", "porchetta": "pz", "spalla maiale": "pz", "prosciutto crudo": "pz", "picanha": "pz", "pinsa": "ct", "tuorlo": "pz", "panna spray": "pz", "arrosticini": "ct", "zampina": "ct", "falda": "pz", "pelati": "ct", "uova": "ct", "pollo": "ct", "margarina": "pz", "olio": "ct", "pecorino grattugiato": "pz", "tartare manzo": "ct", "burro": "pz", "aceto": "ct", "prima blanca": "pz", "stinco": "ct", "panino": "ct", "mascarpone": "kg", "nutella": "pz", "farina pz3": "kg", "latte": "ct", "sale grosso": "ct", "sale fino": "ct", "zucchero": "ct", "grana": "pz", "datterino giallo": "ct", "bbq grande": "pz", "maio grande": "pz", "ketchup grande": "pz", "spencer roll": "pz", "bresaola": "pz", "entrecote": "pz", "smash burger": "ct", "hamburger 150 gr": "ct", "hamburger 300 gr": "ct", "lonza di maiale": "pz", "magia di limone": "pz", "salmone sfillettato": "pz", "carote tagliate": "pz", "pancettone": "pz", "scamorza non tagliata": "pz"}, "METRO": {"souffle": "ct", "farina pistacchio": "pz", "noci": "pz", "insalata lollo": "cassetta", "spinacino": "pz", "vaschetta take away": "pz", "scamorza non tagliata": "pz", "brodo in polvere": "pz", "fondo bruno": "pz", "pepe nero in polvere": "pz", "paprika dolce": "pz", "senape in polvere": "pz", "valeriana": "pz", "topping frutti di bosco": "pz", "topping caramello": "pz", "topping pistacchio": "pz", "yogurt": "kg", "tabasco": "pz", "pane no glutine": "ct", "salsa yogurt": "pz", "salsa senape": "pz", "le spezie pepe verde": "pz", "glassa balsamico": "pz", "pane pita": "pz", "savoiardi": "pz", "zucchero al velo": "pz", "cacao": "pz", "philadelfia": "pz", "piadina": "pz", "pinse": "pz", "lievito": "pz", "granella di mandorle": "pz", "vaniglia": "pz", "bicarbonato": "pz", "detersivo piatti": "L", "fornonet": "pz", "mais": "pz", "cafe'": "ct", "biscotti digestive": "pz", "guacamole": "pz", "salsa alle erbe": "pz", "granella di nocciola": "pz", "glassa al limone": "pz", "carote tagliate": "pz", "mozzarella per piastrare": "pz", "insalata fredda di patate": "pz"}, "CIPPONE": {"bockwurt": "pz", "weisswurt": "pz", "norimberga": "pz", "wurstel 43 cm": "pz", "crauti": "pz", "bretzel": "ct"}, "SABINO": {"bobina": "pz", "pezze grande": "pz", "spugna": "paio", "carta forno": "pz", "stovil power": "pz", "brill power": "pz", "sgrassatore sanitech": "pz", "retine": "paio", "buste trasparente 90x120": "ct", "pellicola": "pz", "alluminio": "pz", "stecconi": "pz", "guanti neri l": "pz", "sapone mani": "pz", "shopper": "ct", "buste sottovuoto 16x24": "pz", "buste sottovuoto 20x30": "pz", "buste sottovuoto 25x35": "pz", "buste sottovuoto 30x40": "pz", "detersivo pavimenti": "pz", "candegina": "pz", "carta pesce": "pz"}, "FRUTTIVENDOLO": {"pomodori insalatari": "kg/cassetta", "pomodorini": "kg/cassetta", "patate": "kg", "insalata lollo": "cassetta", "insalata iceberg": "cassetta", "rucola": "cassetta", "verza rossa": "pz", "verza bianca": "pz"}, "LATTICINI": {"mozzarella": "pz", "stracciatella": "pz", "bufala": "kg"}};
 data.forEach(c=>c.items.forEach(it=>{const u=(UNITS[c.name]||{})[it.name.toLowerCase()];if(u!==undefined)it.unit=u;}));
 let selCompany = data[0]?.name || "";
 let manageSel = data[0]?.name || "";
@@ -273,7 +273,7 @@ document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>switchTab(b.datase
 
 document.addEventListener("click",e=>{
   const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]");
-  if(inc||dec){const b=inc||dec,k=key(b.dataset.inc||b.dataset.dec,b.dataset.item);qty[k]=Math.max(0,Number(qty[k]||0)+(inc?1:-1));if(!qty[k])delete qty[k];render();return;}
+  if(inc||dec){const b=inc||dec,k=key(b.dataset.inc||b.dataset.dec,b.dataset.item);qty[k]=Math.max(0,Number(qty[k]||0)+(inc?1:-1));if(!qty[k])delete qty[k];if(b.dataset.item==="Panino"&&(b.dataset.inc||b.dataset.dec)==="MARR"&&qty[k]>0)qty.__panino__=true;render();return;}
   const dm=e.target.closest("[data-delmanual]");
   if(dm){qty["__manual__"+selCompany].splice(Number(dm.dataset.delmanual),1);render();return;}
   const de=e.target.closest("[data-delextra]");
@@ -293,13 +293,13 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{
   if(e.target.id==="paninoCheck"){qty.__panino__=e.target.checked;render();return;}
   if(e.target.matches("[data-unitsel]")){(qty.__unit__ ||= {})[key(e.target.dataset.unitsel,e.target.dataset.item)]=e.target.value;render();return;}
-  if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=Number(e.target.value);if(v>0)qty[k]=v;else delete qty[k];render();return;}
+  if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=Number(e.target.value);if(v>0){qty[k]=v;if(e.target.dataset.qty==="MARR"&&e.target.dataset.item==="Panino")qty.__panino__=true;}else delete qty[k];render();return;}
   if(e.target.id==="companySel"){selCompany=e.target.value;render();return;}
 });
 
 $("#resetCompany").onclick=()=>{const c=data.find(x=>x.name===selCompany);if(!c)return;
   if(!confirm("Azzerare le quantità di "+selCompany+"?"))return;
-  c.items.forEach(it=>delete qty[key(c.name,it.name)]);delete qty["__manual__"+c.name];render();toast("Quantità azzerate");};
+  c.items.forEach(it=>delete qty[key(c.name,it.name)]);delete qty["__manual__"+c.name];if(c.name==="MARR")delete qty.__panino__;render();toast("Quantità azzerate");};
 $("#togglePaste").onclick=()=>{const b=$("#pasteBox");const open=b.style.display==="none";b.style.display=open?"block":"none";$("#togglePaste").textContent=open?"−":"+";};
 $("#addExtra").onclick=()=>{const name=std($("#extraName").value),q=Number($("#extraQty").value),u=$("#extraUnit").value.trim();
   if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
@@ -319,7 +319,7 @@ function restoreHistory(h){
     const c=data.find(x=>x.name===g.name);
     (g.items||[]).forEach(x=>{
       const it=c?c.items.find(i=>i.name===x.name):null;
-      if(c&&c.name==="MARR"&&x.name==="Panino"&&(x.qty===""||x.qty===undefined))qty.__panino__=true;
+      if(c&&c.name==="MARR"&&x.name==="Panino"){qty.__panino__=true;if(x.qty!==""&&x.qty!==undefined)qty[key(c.name,"Panino")]=x.qty;}
       else if(it)qty[key(c.name,it.name)]=x.qty;
       else if(c)(qty["__manual__"+c.name] ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});
       else(qty.__extra__ ||= []).push({name:x.name,qty:x.qty,unit:x.unit||""});
@@ -374,7 +374,7 @@ $("#analyzeImport").onclick=()=>{
           if(c.name.toUpperCase()===g.name)score+=100;
           if(score>bestScore){bestScore=score;best={c,it};}
         }));
-        if(best){const k=key(best.c.name,best.it.name);qty[k]=Number(qty[k]||0)+x.qty;selCompany=best.c.name;}
+        if(best){const k=key(best.c.name,best.it.name);qty[k]=Number(qty[k]||0)+x.qty;if(best.c.name==="MARR"&&best.it.name==="Panino")qty.__panino__=true;selCompany=best.c.name;}
         else unmatched.push(x);
       });
     });

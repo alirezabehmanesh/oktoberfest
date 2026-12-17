@@ -72,7 +72,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <body>
 <header>
   <h1>Oktoberfest</h1>
-  <div class="sub">Ordini fornitori · Versione 25</div>
+  <div class="sub">Ordini fornitori · Versione 26</div>
 </header>
 
 <!-- TAB 1: ORDINE -->
@@ -345,7 +345,7 @@ function parseImport(text){
     let m=colon||trailx||tail;
     if(!m&&lead)m=[lead[0],lead[2],lead[1],""];
     if(m){name=std(m[1]);q=Number(m[2].replace(",","."));u=(m[3]||"").trim();}
-    else{name=std(clean);q=1;}
+    else{name=std(clean);q="";}
     if(!cur){cur={name:"EXTRA",items:[]};groups.push(cur);}
     cur.items.push({name,qty:q,unit:u});
   });
@@ -374,7 +374,10 @@ $("#analyzeImport").onclick=()=>{
           if(c.name.toUpperCase()===g.name)score+=100;
           if(score>bestScore){bestScore=score;best={c,it};}
         }));
-        if(best){const k=key(best.c.name,best.it.name);qty[k]=Number(qty[k]||0)+x.qty;if(best.c.name==="MARR"&&best.it.name==="Panino")qty.__panino__=true;selCompany=best.c.name;}
+        if(best){const k=key(best.c.name,best.it.name);
+          if(best.c.name==="MARR"&&best.it.name==="Panino"){qty.__panino__=true;if(x.qty!=="")qty[k]=Number(qty[k]||0)+x.qty;}
+          else qty[k]=Number(qty[k]||0)+(x.qty===""?1:x.qty);
+          selCompany=best.c.name;}
         else unmatched.push(x);
       });
     });
@@ -384,12 +387,13 @@ $("#analyzeImport").onclick=()=>{
       const opts=data.map(c=>c.items.map(it=>`<option value="${esc(c.name)}||${esc(it.name)}">${esc(c.name)} — ${esc(it.name)}</option>`).join("")).join("");
       $("#importPreview").innerHTML=`<div class="preview">⚠️ Non trovati nella lista (${unmatched.length}). Selezionali manualmente:</div>`+
         unmatched.map((x,i)=>`<div class="row" style="margin-top:10px">
-          <div style="flex:1;font-weight:600">${esc(x.name)}: ${x.qty}</div>
+          <div style="flex:1;font-weight:600">${esc(x.name)}${x.qty===""?"":": "+x.qty}</div>
           <select class="input" id="unmatched-${i}" style="flex:2">${opts}</select>
           <button class="btn primary" data-assign="${i}" data-qtyv="${x.qty}">OK</button></div>`).join("");
       document.querySelectorAll("[data-assign]").forEach(b=>b.onclick=()=>{
         const v=document.getElementById("unmatched-"+b.dataset.assign).value;
-        qty[v]=Number(qty[v]||0)+Number(b.dataset.qtyv);
+        if(v==="MARR||Panino"){qty.__panino__=true;if(b.dataset.qtyv!=="")qty[v]=Number(qty[v]||0)+Number(b.dataset.qtyv);}
+        else qty[v]=Number(qty[v]||0)+(b.dataset.qtyv===""?1:Number(b.dataset.qtyv));
         b.closest(".row").remove();render();
         if(!document.querySelector("[data-assign]"))$("#importPreview").innerHTML="";
         toast("Assegnato");

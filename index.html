@@ -72,7 +72,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <body>
 <header>
   <h1>Oktoberfest</h1>
-  <div class="sub">Ordini fornitori · Versione 30</div>
+  <div class="sub">Ordini fornitori · Versione 31</div>
 </header>
 
 <!-- TAB 1: ORDINE -->
@@ -191,6 +191,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 function save(){localStorage.setItem("oktoberfest_data",JSON.stringify(data));localStorage.setItem("oktoberfest_qty",JSON.stringify(qty));localStorage.setItem("oktoberfest_history",JSON.stringify(history));}
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1700);}
+function sendWhatsApp(text){window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}
 function copyText(text){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>toast("Lista copiata")).catch(()=>fallbackCopy(text));else fallbackCopy(text);}
 function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Lista copiata");}
 
@@ -253,7 +254,7 @@ function render(){
   $("#count").textContent=total;$("#count").style.display=total?"inline-block":"none";
   $("#orders").innerHTML=groups.length?groups.map(g=>`<div class="order">
       <h3>${esc(g.name)}</h3><pre>${esc(g.lines.join("\n"))}</pre>
-      <button class="copy" data-copygroup="${esc(g.name)}">Copia lista ${esc(g.name)}</button>
+      <button class="copy" data-copygroup="${esc(g.name)}">Invia su WhatsApp ${esc(g.name)}</button>
     </div>`).join(""):`<div class="empty">Nessuna quantità registrata.<br>Vai su Ordine e inserisci le quantità.</div>`;
 
   $("#history").innerHTML=history.length?history.map(h=>`<div class="hist ${openHist===h.id?"open":""}">
@@ -262,7 +263,7 @@ function render(){
       <pre>${esc(h.groups.map(g=>g.name+"\n"+g.lines.join("\n")).join("\n\n"))}</pre>
       <div class="row">
         <button class="btn primary" data-hrestore="${h.id}" style="flex:2">Riporta in Oggi</button>
-        <button class="btn" data-hcopy="${h.id}">Copia</button>
+        <button class="btn" data-hcopy="${h.id}">WhatsApp</button>
         <button class="btn" data-hdel="${h.id}" style="color:var(--red)">Elimina</button>
       </div>
     </div></div>`).join(""):`<div class="empty">Nessuna lista salvata.</div>`;
@@ -284,13 +285,13 @@ document.addEventListener("click",e=>{
   const de=e.target.closest("[data-delextra]");
   if(de){qty.__extra__.splice(Number(de.dataset.delextra),1);render();return;}
   const cp=e.target.closest("[data-copygroup]");
-  if(cp){const g=currentGroups().find(x=>x.name===cp.dataset.copygroup);if(g)copyText(g.name+"\n"+g.lines.join("\n"));return;}
+  if(cp){const g=currentGroups().find(x=>x.name===cp.dataset.copygroup);if(g)sendWhatsApp(g.name+"\n"+g.lines.join("\n"));return;}
   const hh=e.target.closest("[data-hist]");
   if(hh){const id=Number(hh.dataset.hist);openHist=openHist===id?null:id;render();return;}
   const hc=e.target.closest("[data-hcopy]"),hr=e.target.closest("[data-hrestore]"),hd=e.target.closest("[data-hdel]");
   if(hc||hr||hd){const h=history.find(x=>String(x.id)===String((hc||hr||hd).dataset.hcopy||(hc||hr||hd).dataset.hrestore||(hc||hr||hd).dataset.hdel));
     if(!h)return;
-    if(hc)copyText(h.groups.map(g=>g.name+"\n"+g.lines.join("\n")).join("\n\n"));
+    if(hc)sendWhatsApp(h.groups.map(g=>g.name+"\n"+g.lines.join("\n")).join("\n\n"));
     if(hd&&confirm("Eliminare questa lista dallo storico?")){history=history.filter(x=>x.id!==h.id);render();}
     if(hr)restoreHistory(h);
     return;}

@@ -72,7 +72,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
 <body>
 <header>
   <h1>Oktoberfest</h1>
-  <div class="sub">Ordini fornitori · Versione 29</div>
+  <div class="sub">Ordini fornitori · Versione 30</div>
 </header>
 
 <!-- TAB 1: ORDINE -->
@@ -100,7 +100,7 @@ textarea.input{width:100%;min-height:110px;resize:vertical}
     <h3>Extra fuori dalle aziende</h3>
     <div class="row">
       <input class="input" id="extraName" placeholder="Prodotto">
-      <input class="input small" id="extraQty" type="number" min="0" step="any" placeholder="Qtà">
+      <input class="input small" id="extraQty" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" placeholder="Qtà">
       <input class="input unitin" id="extraUnit" placeholder="unità">
       <button class="btn primary" id="addExtra">+</button>
     </div>
@@ -202,7 +202,9 @@ function selectedFor(company){
   (qty["__manual__"+company.name]||[]).forEach(m=>out.push(m));
   return out;
 }
-const line=x=>x.qty===""||x.qty===undefined?`- ${x.name}`:`- ${x.name}: ${x.qty}${x.unit?" "+x.unit:""}`;
+const fmtQ=q=>String(q).replace(".",",");
+const parseQ=v=>Number(String(v).trim().replace(",","."));
+const line=x=>x.qty===""||x.qty===undefined?`- ${x.name}`:`- ${x.name}: ${fmtQ(x.qty)}${x.unit?" "+x.unit:""}`;
 function currentGroups(){
   const groups=data.filter(c=>selectedFor(c).length).map(c=>({name:c.name,lines:selectedFor(c).map(line),items:selectedFor(c)}));
   if((qty.__extra__||[]).length)groups.push({name:"EXTRA",lines:qty.__extra__.map(line),items:qty.__extra__});
@@ -219,16 +221,16 @@ function render(){
       <div><div class="iname">${esc(it.name)}</div>
       ${it.unit?(it.unit.includes("/")?`<select class="unitsel" data-unitsel="${esc(c.name)}" data-item="${esc(it.name)}">${it.unit.split("/").map(u=>u.trim()).map(u=>`<option ${u===((qty.__unit__||{})[key(c.name,it.name)]||it.unit.split("/")[0].trim())?"selected":""}>${esc(u)}</option>`).join("")}</select>`:`<div class="unit">${esc(it.unit)}</div>`):""}
       </div>
-      ${(c.name==="MARR"&&it.name==="Panino")?`<div style="display:flex;align-items:center;gap:10px"><label style="display:flex;align-items:center;gap:6px;font-weight:600"><input type="checkbox" id="paninoCheck" ${qty.__panino__?"checked":""} style="width:26px;height:26px;accent-color:var(--accent)">In lista</label><div class="qty"><button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Meno">−</button><input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}"><button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Più">+</button></div></div>`:`<div class="qty">
+      ${(c.name==="MARR"&&it.name==="Panino")?`<div style="display:flex;align-items:center;gap:10px"><label style="display:flex;align-items:center;gap:6px;font-weight:600"><input type="checkbox" id="paninoCheck" ${qty.__panino__?"checked":""} style="width:26px;height:26px;accent-color:var(--accent)">In lista</label><div class="qty"><button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Meno">−</button><input class="qin" inputmode="decimal" type="text" pattern="[0-9]*[.,]?[0-9]*" value="${v?fmtQ(v):""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}"><button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Più">+</button></div></div>`:`<div class="qty">
         <button class="qbtn" data-dec="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Meno">−</button>
-        <input class="qin" inputmode="decimal" type="number" min="0" step="any" value="${v||""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}">
+        <input class="qin" inputmode="decimal" type="text" pattern="[0-9]*[.,]?[0-9]*" value="${v?fmtQ(v):""}" placeholder="0" data-qty="${esc(c.name)}" data-item="${esc(it.name)}">
         <button class="qbtn" data-inc="${esc(c.name)}" data-item="${esc(it.name)}" aria-label="Più">+</button>
       </div>`}</div>`}).join("")+`
     <div class="manual">
       <h3>Aggiungi fuori lista (${esc(c.name)})</h3>
       <div class="row">
         <input class="input" placeholder="Prodotto" id="manName">
-        <input class="input small" type="number" min="0" step="any" placeholder="Qtà" id="manQty">
+        <input class="input small" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" placeholder="Qtà" id="manQty">
         <input class="input unitin" placeholder="unità" id="manUnit">
         <button class="btn primary" id="addManual">+</button>
       </div>
@@ -237,7 +239,7 @@ function render(){
         <button class="del" data-delmanual="${i}" aria-label="Elimina">✕</button></div>`).join("")}
     </div>`:`<div class="empty">Nessuna azienda</div>`;
   const am=$("#addManual");
-  if(am)am.onclick=()=>{const name=std($("#manName").value),q=Number($("#manQty").value),u=$("#manUnit").value.trim();
+  if(am)am.onclick=()=>{const name=std($("#manName").value),q=parseQ($("#manQty").value),u=$("#manUnit").value.trim();
     if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
     (qty["__manual__"+selCompany] ||= []).push({name,qty:q,unit:u});render();};
 
@@ -296,7 +298,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{
   if(e.target.id==="paninoCheck"){qty.__panino__=e.target.checked;render();return;}
   if(e.target.matches("[data-unitsel]")){(qty.__unit__ ||= {})[key(e.target.dataset.unitsel,e.target.dataset.item)]=e.target.value;render();return;}
-  if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=Number(e.target.value);if(v>0){qty[k]=v;if(e.target.dataset.qty==="MARR"&&e.target.dataset.item==="Panino")qty.__panino__=true;}else delete qty[k];render();return;}
+  if(e.target.matches("[data-qty]")){const k=key(e.target.dataset.qty,e.target.dataset.item),v=parseQ(e.target.value);if(v>0){qty[k]=v;if(e.target.dataset.qty==="MARR"&&e.target.dataset.item==="Panino")qty.__panino__=true;}else delete qty[k];render();return;}
   if(e.target.id==="companySel"){selCompany=e.target.value;render();return;}
 });
 
@@ -304,7 +306,7 @@ $("#resetCompany").onclick=()=>{const c=data.find(x=>x.name===selCompany);if(!c)
   if(!confirm("Azzerare le quantità di "+selCompany+"?"))return;
   c.items.forEach(it=>delete qty[key(c.name,it.name)]);delete qty["__manual__"+c.name];if(c.name==="MARR")delete qty.__panino__;render();toast("Quantità azzerate");};
 $("#togglePaste").onclick=()=>{const b=$("#pasteBox");const open=b.style.display==="none";b.style.display=open?"block":"none";$("#togglePaste").textContent=open?"−":"+";};
-$("#addExtra").onclick=()=>{const name=std($("#extraName").value),q=Number($("#extraQty").value),u=$("#extraUnit").value.trim();
+$("#addExtra").onclick=()=>{const name=std($("#extraName").value),q=parseQ($("#extraQty").value),u=$("#extraUnit").value.trim();
   if(!name||!(q>0)){toast("Scrivi prodotto e quantità");return;}
   (qty.__extra__ ||= []).push({name,qty:q,unit:u});$("#extraName").value="";$("#extraQty").value="";$("#extraUnit").value="";render();};
 
